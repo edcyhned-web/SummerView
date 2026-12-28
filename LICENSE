@@ -1,0 +1,10 @@
+SummerView (Win10ImageViewer) — End-User License Notice
+Copyright (c) 2026 SummerView Contributors. All rights reserved.
+
+This binary distribution is provided for personal and commercial viewing use
+as-is, without warranty of any kind. Redistribution of unmodified binary
+releases is permitted with attribution and inclusion of THIRD_PARTY_NOTICES.txt.
+
+Third-party open-source components dynamically loaded from the `codecs\`
+subdirectory (including libheif, libde265, and LibRaw) remain governed by
+their own respective licenses as listed in THIRD_PARTY_NOTICES.txt.
