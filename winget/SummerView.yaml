@@ -1,0 +1,17 @@
+PackageIdentifier: SummerView.Portable
+PackageVersion: 4.7.1
+PackageName: SummerView
+Publisher: SummerView
+License: Proprietary
+ShortDescription: Clean-room native C++17 D3D11/Direct2D fast professional image viewer for Windows 10/11.
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: Win10ImageViewer.exe
+    PortableCommandAlias: wiv
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/edcyhned-web/SummerView/releases/download/v4.7.1/SummerView-4.7.1-win-x64-portable.zip
+    InstallerSha256: DB6813BC3388CCBC55FEE3977F9D976DE2C61691A8EC2427B20D8C02B8AB8A45
+ManifestType: singleton
+ManifestVersion: 1.6.0
