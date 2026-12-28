@@ -1,0 +1,33 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+=============================================
+
+Win10ImageViewer incorporates or dynamically loads the following open-source
+libraries. All LGPL-licensed codec libraries are loaded dynamically as
+separate DLLs in the `codecs\` directory so users may replace them in
+accordance with their respective licenses.
+
+Versions below are verified against the local x64-windows build tree used to
+produce this binary distribution:
+
+Core Runtime (Shipped beside Win10ImageViewer.exe)
+- mimalloc 3.6.1 (MIT) — High-performance memory allocator
+- Little CMS 2 / lcms2 2.19.1 (MIT) — ICC color management and 3D LUT generation
+- libjpeg-turbo 3.2.1 (IJG / BSD-3-Clause / zlib) — Fast SIMD JPEG decoding
+- libspng 0.7.4 (BSD-2-Clause) — PNG decoding
+- zlib 1.4 (zlib License) — Compression support
+
+Dynamic Codec Plugins & Dependencies (Shipped under `codecs\`)
+- libheif 1.23.7 (LGPL-3.0) — HEIF/HEIC container parsing and decoding (dynamic DLL)
+- libde265 1.1.3 (LGPL-3.0) — Software H.265/HEVC decoder fallback (dynamic DLL; libx265 excluded)
+- LibRaw 0.22.3 (LGPL-2.1 / CDDL-1.0) — Camera RAW decoding via codec_raw.dll
+- libavif 1.4.2 (BSD-2-Clause) — AVIF decoding
+- dav1d 1.5.5 (BSD-2-Clause) — AV1 video/image decoder
+- libwebp 1.6.0 (BSD-3-Clause) — WebP decoding
+- libjxl 0.13.0 (BSD-3-Clause) — JPEG XL decoding
+- brotli 1.2.1 (MIT) — Brotli decompression for JPEG XL
+- highway / hwy 1.4.0 (Apache-2.0) — SIMD kernels for JPEG XL
+- jasper 4.2.9 (JasPer License 2.0) — JPEG 2000 support (via LibRaw)
+- libyuv 1989 (BSD-3-Clause) — Fast YUV conversion helpers
+
+Full license texts and corresponding upstream source links are maintained
+alongside the distribution build configuration.
