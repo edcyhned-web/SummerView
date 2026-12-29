@@ -9,7 +9,12 @@
 
 ## 1. 安裝與啟動
 
-### 免安裝攜帶版（推薦）
+### 安裝版（推薦）
+1. 下載 **`SummerView_Setup_4.7.4.exe`** 並執行（**免系統管理員權限**，預設安裝至 `%LOCALAPPDATA%\Programs\SummerView`）。
+2. 安裝精靈可勾選：建立桌面捷徑、註冊為 Windows 預設相片檢視器候選與檔案總管 RAW/HEIC/AVIF 縮圖（不會偽造系統預設值）。
+3. 安裝版的設定、快取與虛擬相簿（`homehub.bin`）統一存放於 `%LOCALAPPDATA%\Win10ImageViewer\`，未來升級覆蓋安裝不會遺失相簿資料。
+
+### 免安裝攜帶版
 1. 解壓縮 `SummerView-4.7.4-win-x64-portable.zip` 到**可寫入**的資料夾（例如 `D:\Apps\SummerView\`，避免放在需要系統管理員權限的 `Program Files`）。
 2. 保持 `codecs\` 資料夾與 `Win10ImageViewer.exe` 在同一層，否則 HEIC / AVIF / RAW / JXL / WebP 等格式解碼器將無法載入。
 3. 雙擊 `Win10ImageViewer.exe` 啟動，或直接將圖片／資料夾／`.zip`／`.cbz` 拖進視窗。
