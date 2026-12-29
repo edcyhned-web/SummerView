@@ -13,7 +13,8 @@ Get-FileHash .\SummerView-4.7.4-win-x64-portable.zip -Algorithm SHA256
 Compare the output hash with the release notes. After extracting the archive, you can also verify individual files against `SHA256SUMS.txt`.
 
 **Current Release (`v4.7.4`)**:
-- `SummerView-4.7.4-win-x64-portable.zip`: `36AEE03B21D86AE0008FC2E509B1D08594407DCCD41D95EBDFFA5B712706473C`
+- `SummerView_Setup_4.7.4.exe` (per-user installer, `6.06 MB`): `0CD4B1C534A9EEAA8DDD13B15486DBA324F0F0E24BF51F9F8AC1BF7D8E188355`
+- `SummerView-4.7.4-win-x64-portable.zip` (`5.67 MB`): `36AEE03B21D86AE0008FC2E509B1D08594407DCCD41D95EBDFFA5B712706473C`
 - `Win10ImageViewer.exe` (sealed PGO, `1,279.5 KB`): `FE7BEEC1494AE104ED5E0F21876A1AC736F2F790453E46F40C6329733D8ECCB2`
 
 ## 2. Built-in Hardening & Integrity Guarantees
