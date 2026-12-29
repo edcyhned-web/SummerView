@@ -1,0 +1,67 @@
+name: 問題回報 / Bug Report
+description: 回報閃退、顯示異常、圖片無法開啟或操作問題 / Report a bug, crash, or display issue
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝回報！這個頁面是**公開的**，請勿上傳隱私照片或包含個資的截圖。
+        Thanks for reporting! Issues are **public** — please do not attach private photos or personal data.
+
+  - type: input
+    id: version
+    attributes:
+      label: SummerView 版本 / Version
+      placeholder: 例如：4.7.4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_type
+    attributes:
+      label: 使用版本 / Package Type
+      options:
+        - 安裝版 / Installer (.exe)
+        - 免安裝攜帶版 / Portable (.zip)
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows 版本 / Windows Version
+      description: 可在「設定 → 系統 → 關於」查看（例如 Windows 10 22H2 / Windows 11 24H2）
+      placeholder: 例如：Windows 11 24H2
+    validations:
+      required: true
+
+  - type: input
+    id: image_format
+    attributes:
+      label: 圖片格式（若相關）/ Image Format (optional)
+      placeholder: 例如：JPG、PNG、HEIC、AVIF、ARW、DNG、ZIP/CBZ
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 問題描述與操作步驟 / What Happened & Steps to Reproduce
+      description: 請簡單說明你做了什麼操作、發生了什麼事。
+      placeholder: |
+        1. 打開 ...
+        2. 點擊 ...
+        3. 發生 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 預期結果 / Expected Behavior
+      placeholder: 原本期望看到的行為是什麼？
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截圖或補充說明 / Screenshots or Extra Context
+      description: 如有截圖可直接拖進此欄（請先確認畫面不含隱私內容）。
