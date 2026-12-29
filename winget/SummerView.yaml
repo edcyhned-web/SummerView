@@ -1,5 +1,5 @@
 PackageIdentifier: SummerView.Portable
-PackageVersion: 4.7.1
+PackageVersion: 4.7.4
 PackageName: SummerView
 Publisher: SummerView
 License: Proprietary
@@ -11,7 +11,7 @@ NestedInstallerFiles:
     PortableCommandAlias: wiv
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/edcyhned-web/SummerView/releases/download/v4.7.1/SummerView-4.7.1-win-x64-portable.zip
-    InstallerSha256: DB6813BC3388CCBC55FEE3977F9D976DE2C61691A8EC2427B20D8C02B8AB8A45
+    InstallerUrl: https://github.com/edcyhned-web/SummerView/releases/download/v4.7.4/SummerView-4.7.4-win-x64-portable.zip
+    InstallerSha256: 36AEE03B21D86AE0008FC2E509B1D08594407DCCD41D95EBDFFA5B712706473C
 ManifestType: singleton
 ManifestVersion: 1.6.0
