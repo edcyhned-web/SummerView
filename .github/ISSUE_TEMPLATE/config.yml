@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用說明書 / User Manual
+    url: https://github.com/edcyhned-web/SummerView/blob/main/USER_MANUAL.md
+    about: 查看安裝方式、快捷鍵與常見問題（View setup, shortcuts, and FAQ）
+  - name: 下載驗證與安全說明 / Security & Verification
+    url: https://github.com/edcyhned-web/SummerView/blob/main/SECURITY.md
+    about: 查看檔案 SHA-256 校驗碼與 SmartScreen 說明
