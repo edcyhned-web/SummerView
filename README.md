@@ -31,9 +31,14 @@
 - **照片牆與虛擬相簿**：多段縮圖密度（`Ctrl+滾輪`／雙指縮放）、分組檢視、批次多選、虛擬相簿分類與移動（絕不複製或誤刪磁碟原檔）、SIEVE L3 磁碟快取。
 - **隱私與完整性保護**：預設零自動連網；12 支 HLSL Shader 以 ChaCha20 加密內嵌，搭配 `RCDATA 200` ECDSA P-256 完整性密封與 `SHA256SUMS.txt` 校驗。
 
-## 快速開始（攜帶版）
+## 快速開始
 
-1. 從 [**Releases**](https://github.com/edcyhned-web/SummerView/releases) 下載 `SummerView-4.7.4-win-x64-portable.zip`。
+### 方式一：安裝版（推薦，自動支援系統關聯與縮圖）
+1. 從 [**Releases**](https://github.com/edcyhned-web/SummerView/releases) 下載 **`SummerView_Setup_4.7.4.exe`**。
+2. 執行安裝（**不需管理員權限**），可選擇建立桌面捷徑並註冊為 Windows 預設相片檢視器候選與檔案總管 RAW/HEIC/AVIF 縮圖。
+
+### 方式二：免安裝攜帶版
+1. 從 [**Releases**](https://github.com/edcyhned-web/SummerView/releases) 下載 **`SummerView-4.7.4-win-x64-portable.zip`**。
 2. 建議先比對 `SHA256SUMS.txt`（指令見 [`SECURITY.md`](SECURITY.md)）。
 3. 解壓縮至任意可寫資料夾，雙擊 `Win10ImageViewer.exe`（或拖曳圖片／資料夾進視窗）即可開始使用。
 4. 常用快捷鍵：`F1` 快捷鍵說明、`F5` 偏好設定、`Ctrl+K` 命令面板、`Shift+G` 照片牆、`I` 資訊抽屜、`1` 實際大小 `1:1`。
@@ -67,9 +72,8 @@ This repository hosts **ready-to-use binary releases and user documentation only
 - **GPU**: Direct3D 11 (Feature Level 11_0+); optional NVDEC / Windows HEVC for hardware HEIC acceleration
 - **Runtime**: No Python, Node.js, or .NET required
 
-## Quick Start (Portable)
+## Quick Start
 
-1. Download `SummerView-4.7.4-win-x64-portable.zip` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases).
-2. Verify checksums against `SHA256SUMS.txt` (see [`SECURITY.md`](SECURITY.md)).
-3. Extract to any writable directory and run `Win10ImageViewer.exe` (keep the `codecs\` folder alongside it).
-4. Press `F1` for shortcuts, `F5` for settings, `Ctrl+K` for the command palette, `Shift+G` for Photo Wall, and `I` for the EXIF info drawer.
+1. **Installer (Recommended)**: Download `SummerView_Setup_4.7.4.exe` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases) (per-user, no admin required, registers Windows Default Apps option & shell thumbnails).
+2. **Portable**: Download `SummerView-4.7.4-win-x64-portable.zip`, verify against `SHA256SUMS.txt` (see [`SECURITY.md`](SECURITY.md)), extract to any writable directory, and run `Win10ImageViewer.exe` (keep `codecs\` alongside it).
+3. Press `F1` for shortcuts, `F5` for settings, `Ctrl+K` for the command palette, `Shift+G` for Photo Wall, and `I` for the EXIF info drawer.
