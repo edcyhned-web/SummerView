@@ -1,34 +1,36 @@
-# Security & Integrity Verification (`SummerView`)
+# 下載驗證與安全性說明（Security）
 
-SummerView distributes **ready-to-use, hardened Windows x64 binaries only** (closed source). This document explains how to verify downloads and what security protections are built into every release.
+SummerView 為閉源免費發行版，零廣告、零遙測，預設不會自動連網。所有圖片、設定與虛擬相簿都只保存在你的本機電腦中。
 
-## 1. Verify Download Checksums (Recommended)
+## 1. 驗證下載檔案（SHA-256）
 
-After downloading `SummerView-4.7.4-win-x64-portable.zip` and `SHA256SUMS.txt` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases), run in PowerShell:
+下載後建議在 PowerShell 比對官方雜湊值，確認檔案完整且未被竄改：
 
 ```powershell
+Get-FileHash .\SummerView_Setup_4.7.4.exe -Algorithm SHA256
 Get-FileHash .\SummerView-4.7.4-win-x64-portable.zip -Algorithm SHA256
 ```
 
-Compare the output hash with the release notes. After extracting the archive, you can also verify individual files against `SHA256SUMS.txt`.
+**最新版本（`v4.7.4`）校驗碼**：
+- `SummerView_Setup_4.7.4.exe`（`6.06 MB`）：`0CD4B1C534A9EEAA8DDD13B15486DBA324F0F0E24BF51F9F8AC1BF7D8E188355`
+- `SummerView-4.7.4-win-x64-portable.zip`（`5.67 MB`）：`36AEE03B21D86AE0008FC2E509B1D08594407DCCD41D95EBDFFA5B712706473C`
 
-**Current Release (`v4.7.4`)**:
-- `SummerView_Setup_4.7.4.exe` (per-user installer, `6.06 MB`): `0CD4B1C534A9EEAA8DDD13B15486DBA324F0F0E24BF51F9F8AC1BF7D8E188355`
-- `SummerView-4.7.4-win-x64-portable.zip` (`5.67 MB`): `36AEE03B21D86AE0008FC2E509B1D08594407DCCD41D95EBDFFA5B712706473C`
-- `Win10ImageViewer.exe` (sealed PGO, `1,279.5 KB`): `FE7BEEC1494AE104ED5E0F21876A1AC736F2F790453E46F40C6329733D8ECCB2`
+完整檔案清單的雜湊請見 Release 頁面附上的 `SHA256SUMS.txt`。主程式與隨附元件亦內建完整性保護，若檔案遭任意替換或竄改將會提示並停止載入。
 
-## 2. Built-in Hardening & Integrity Guarantees
+## 2. Windows SmartScreen 提示說明
 
-- **Encrypted Embedded Shaders**: All 12 HLSL/DXBC shaders (`RCDATA 101..112`) are encrypted using RFC 8439 ChaCha20 with per-resource nonces and wiped from memory via `SecureZeroMemory` immediately after D3D11 shader creation.
-- **ECDSA P-256 Integrity Seal (`RCDATA 200`)**: Each release EXE carries a signed manifest covering immutable PE `.text`/`.rdata` sections, shader resources, and all 32 shipped DLLs (root + `codecs\`).
-- **Compiler & Loader Protections**: Built with MSVC `/GS /sdl /guard:cf /cetcompat /DYNAMICBASE /HIGHENTROPYVA /NXCOMPAT /Brepro`, `/DEPENDENTLOADFLAG:0xA00` on the main EXE (`0x800` on `wiv_heic_thumb.dll` and `codec_heic_nvdec.dll`), and `SetDefaultDllDirectories` hardening to prevent DLL sideloading.
-- **Clean Distribution**: Zero UPX/whole-binary packers, zero raw PEB tricks, zero telemetry, and private `.pdb` symbols are excluded from release archives.
-- **Memory & Parser Safety**: Image decoders enforce dimension/allocation bomb limits and SEH guards; all LGPL codec libraries (`libheif`, `libde265`, `LibRaw`) run as replaceable dynamic DLLs under `codecs\` (`libx265.dll` excluded).
+目前 Public Beta 尚未附加商業程式碼簽章憑證，首次執行時 Windows SmartScreen 可能會顯示「未知的發行者」。請先核對上方 `SHA-256` 校驗碼確認無誤後，再點選「其他資訊 → 仍要執行」。
 
-## 3. Windows SmartScreen Notice
+## 3. 問題回報
 
-Public Beta builds are currently **not** signed with a commercial OV/EV Authenticode certificate. Windows SmartScreen may display an "Unknown publisher" warning on first launch. Verify the `SHA256` hash above (and optionally check VirusTotal) before proceeding.
+若發現當機、異常圖片導致閃退或安全性問題，請透過 [**GitHub Issues**](https://github.com/edcyhned-web/SummerView/issues) 回報問題描述、Windows 版本與圖片格式（請勿上傳個人隱私照片）。
 
-## 4. Reporting Security Issues
+---
 
-If you discover a crash, malformed-file parser bug, or security issue, please open a report via [**GitHub Issues**](https://github.com/edcyhned-web/SummerView/issues) **without** uploading sensitive personal photos (describe the format, file size, and reproduction steps).
+## English
+
+SummerView is distributed as ready-to-use binaries with zero ads, zero telemetry, and no automatic background network activity. All files, settings, and virtual albums stay local on your PC.
+
+- Verify downloads with PowerShell `Get-FileHash <file> -Algorithm SHA256` against the hashes above or `SHA256SUMS.txt`.
+- Because Public Beta builds are not yet commercially code-signed, Windows SmartScreen may show an "Unknown publisher" prompt on first launch; verify the checksum before running.
+- Report crashes or security issues via [**GitHub Issues**](https://github.com/edcyhned-web/SummerView/issues) without attaching sensitive personal photos.
