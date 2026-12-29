@@ -2,6 +2,30 @@
 
 All notable public changes to SummerView (binary: `Win10ImageViewer.exe`) are documented in this file.
 
+## [4.7.4] - 2026-12-29 (Public Beta Release Candidate)
+
+### Added & Improved
+- **Unified SummerView Branding (Scheme A+)**: Unified all user-visible brand names (window title bar, HomeHub sidebar, tray tooltip, version resources, manifest description, file association labels, installer name, `SHORTCUTS.txt`, and desktop shortcut `SummerView.lnk`) while retaining `Win10ImageViewer.exe` and existing data paths for seamless compatibility.
+- **Virtual Albums & Categories (`WHUB` v3)**: Full non-destructive album/category CRUD, pinning, filtering, Explorer-style Photo Wall multi-select (`Select` pill + floating bulk action bar), dedicated GridView card right-click menu (add/move/set cover/remove keeping disk originals), single-image move submenu, and CJK IME-safe native modal prompt dialog.
+- **Explorer Shell Thumbnails & Format Coverage**: Extended `wiv_heic_thumb.dll` with `.raf`/`.rw2`/`.orf`/`.cr3` preview extraction and JPEG fast-path; expanded extension support to include `.gpr` (`51` file-association / `53` index extensions).
+- **Security & Release Hardening**: ChaCha20-encrypted embedded HLSL shaders, `bcrypt` ECDSA P-256 `RCDATA 200` integrity manifest sealing (`seal_release.ps1`), `/GS /sdl` + `/DEPENDENTLOADFLAG:0xA00` hardening, and automated `release_gate.ps1` + real-window GUI E2E suite (`tools/e2e_ux_verify.ps1`).
+- **Large-Image & Color Pipeline**: Unified 64 MiB streaming strip upload ring, exact 10-bit YCbCr shader decoding, `tile_present` HDR/3D-LUT parity, off-thread oversized downsampling, and shared header-seek EXIF/DateTaken parser.
+
+### Fixed
+- Fixed empty virtual album rendering blank black screen (`ov.showWelcome` guard).
+- Fixed HomeHub compact mode (`< 760 DIP`, e.g., `1280px @ 175% DPI`) hiding the Favorites and Albums tabs by adopting a two-row layout.
+- Fixed `+ New Album` empty-state card being covered or left-aligned, and replaced bare floating `EDIT` prompt to prevent accidental `WM_KILLFOCUS` dismissal.
+- Fixed EXIF Info Drawer failing to display aperture/shutter/ISO/focal on first toolbar click by wiring `RefreshSidecarPanels`, prefetching lightweight header-seek EXIF, aligning blur dimensions (`324x400`), and adding ellipsis trimming to the color row.
+- Fixed toolbar `1:1` button centering with 3-way behavior (zoom/center `1:1` → re-center at `1:1` when panned → toggle centered `Fit`).
+- Fixed `SettingsModalLayout` compact mode clipping on small high-DPI screens.
+
+## [4.7.3] - 2026-12-29
+- Localization polish (Traditional Chinese / Simplified Chinese / English with live Windows language follow) and optional Explorer sort synchronization (`IFolderView2` STA) vs remembered Photo Wall sort.
+- Drag-to-share UX polish, grouped Photo Wall section headers (Date/Type/Size with exact extension labels), and permanent desktop filenames.
+
+## [4.7.2] - 2026-12-28
+- Multi-format switching smoothness optimization, unified RAW embedded-preview vs full-decode consistency, and UploadRing/direction-matrix polish.
+
 ## [4.7.1] - 2026-12-28 (Public Beta Final Hardening)
 
 ### Fixed & Hardened
