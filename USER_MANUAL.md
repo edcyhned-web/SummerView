@@ -1,6 +1,6 @@
 # SummerView 使用說明書（User Manual）
 
-適用版本：**SummerView v4.7.4（Public Beta）**  
+適用版本：**SummerView v5.0.0**  
 執行檔：`Win10ImageViewer.exe`（對外品牌統一為 **SummerView**）
 
 > **快速導覽**：[安裝與設定](#1-安裝與啟動) · [主頁與虛擬相簿](#2-主頁與虛擬相簿) · [照片牆](#3-照片牆gridview) · [單圖檢視](#4-單圖瀏覽與專業工具) · [快捷鍵速查](#5-快捷鍵速查表) · [隱私與移除](#6-資料位置隱私與移除) · [常見問題](#7-常見問題-faq) · [English Summary](#english-summary)
@@ -10,12 +10,12 @@
 ## 1. 安裝與啟動
 
 ### 安裝版（推薦）
-1. 下載 **`SummerView_Setup_4.7.4.exe`** 並執行（**免系統管理員權限**，預設安裝至 `%LOCALAPPDATA%\Programs\SummerView`）。
+1. 下載 **`SummerView_Setup_5.0.0.exe`** 並執行（**免系統管理員權限**，預設安裝至 `%LOCALAPPDATA%\Programs\Win10ImageViewer`）。
 2. 安裝精靈可勾選：建立桌面捷徑、註冊為 Windows 預設相片檢視器候選與檔案總管 RAW/HEIC/AVIF 縮圖（不會偽造系統預設值）。
 3. 安裝版的設定、快取與虛擬相簿（`homehub.bin`）統一存放於 `%LOCALAPPDATA%\Win10ImageViewer\`，未來升級覆蓋安裝不會遺失相簿資料。
 
 ### 免安裝攜帶版
-1. 解壓縮 `SummerView-4.7.4-win-x64-portable.zip` 到**可寫入**的資料夾（例如 `D:\Apps\SummerView\`，避免放在需要系統管理員權限的 `Program Files`）。
+1. 解壓縮 `SummerView-5.0.0-win-x64-portable.zip` 到**可寫入**的資料夾（例如 `D:\Apps\SummerView\`，避免放在需要系統管理員權限的 `Program Files`）。
 2. 保持 `codecs\` 資料夾與 `Win10ImageViewer.exe` 在同一層，否則 HEIC / AVIF / RAW / JXL / WebP 等格式解碼器將無法載入。
 3. 雙擊 `Win10ImageViewer.exe` 啟動，或直接將圖片／資料夾／`.zip`／`.cbz` 拖進視窗。
 
@@ -150,7 +150,7 @@
 - **Q：把照片從虛擬相簿移出，會刪掉我的照片嗎？**  
   A：不會。虛擬相簿僅記錄檔案路徑引用；在虛擬相簿內按 `Delete`、右鍵移除或刪除整個相簿，原始檔案都會完整保留在硬碟上。
 - **Q：開圖後點右下／底部 `i` 按鈕，可以立刻看到光圈快門嗎？**  
-  A：可以。`v4.7.4` 會在開圖時於背景預先讀取輕量 EXIF 標頭，首次點擊 `i` 或按 `I` 即立即顯示。
+  A：可以。`v5.0.0` 會在開圖時於背景預先讀取輕量 EXIF 標頭，首次點擊 `i` 或按 `I` 即立即顯示。
 - **Q：如何回報問題？**  
   A：請前往 GitHub [**Issues**](https://github.com/edcyhned-web/SummerView/issues) 提供作業系統版本、圖片格式、解析度與重現步驟。
 
@@ -160,7 +160,7 @@
 
 ## English Summary
 
-1. **Portable Setup**: Extract `SummerView-4.7.4-win-x64-portable.zip` to any writable folder and run `Win10ImageViewer.exe` with the `codecs\` folder alongside it. Add an empty `portable.flag` file beside the EXE to keep all settings, caches, and `homehub.bin` strictly inside `data\`.
+1. **Portable Setup**: Extract `SummerView-5.0.0-win-x64-portable.zip` to any writable folder and run `Win10ImageViewer.exe` with the `codecs\` folder alongside it. Add an empty `portable.flag` file beside the EXE to keep all settings, caches, and `homehub.bin` strictly inside `data\`.
 2. **Virtual Albums**: Open **HomeHub → Albums** (in compact windows `< 760 DIP`, all 5 tabs appear in a two-row header). Click **`+ New Album`** to create albums via a native modal dialog. From Photo Wall (`Shift+G`), right-click any card or click **Select** for bulk **Add / Move / Set Cover / Remove**. Removing or deleting albums **never deletes original files on disk**.
 3. **Viewer Controls**: Use the mouse wheel to zoom, left-drag to pan (or pull down past the bottom edge in Fit mode to drag-share). The bottom **`1:1`** button zooms/centers at 1:1, re-centers if panned off-center at 1:1, or toggles back to centered Fit when already centered. Clicking **`i`** (or pressing **`I`**) shows aperture, shutter speed, ISO, focal length, camera, and lens on the very first click.
 4. **Shortcuts**: `F1` Help, `F5` Settings, `Ctrl+K` Command Palette, `Shift+G` Photo Wall, `H` Histogram, `L` 4x Loupe, `Ctrl+O` Offline OCR, `Ctrl+S` Lossless JPEG rotation, `Ctrl+Shift+S` Export, `Ctrl+Shift+E` Strip EXIF.
