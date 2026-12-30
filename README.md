@@ -16,7 +16,7 @@
 ## 系統需求
 
 - **Windows 10（22H2 / 19045 以上）或 Windows 11**，64 位元（x64）
-- 支援 AVX2 的處理器與 Direct3D 11 顯示卡（現代電腦皆已支援）
+- x64（SSE2）處理器與 Direct3D 11 顯示卡（支援 AVX2 的電腦將自動啟用硬體加速）
 - **不需要**安裝 Python、Node.js 或 .NET
 
 ## 特色亮點
@@ -29,8 +29,8 @@
 
 ## 快速下載與開始
 
-1. **安裝版（推薦）**：下載 `SummerView_Setup_4.7.4.exe` 直接執行（免系統管理員權限），可一併註冊為 Windows 預設相片檢視器選項與檔案總管縮圖。
-2. **免安裝攜帶版**：下載 `SummerView-4.7.4-win-x64-portable.zip`，解壓縮至任意資料夾後執行 `Win10ImageViewer.exe`（請保留同層 `codecs\` 資料夾）。
+1. **安裝版（推薦）**：下載 `SummerView_Setup_5.0.0.exe` 直接執行（免系統管理員權限），可一併註冊為 Windows 預設相片檢視器選項與檔案總管縮圖。
+2. **免安裝攜帶版**：下載 `SummerView-5.0.0-win-x64-portable.zip`，解壓縮至任意資料夾後執行 `Win10ImageViewer.exe`（請保留同層 `codecs\` 資料夾）。
 3. 常用快捷鍵：`F1` 說明、`F5` 設定、`Ctrl+K` 搜尋功能、`Shift+G` 照片牆、`I` 拍攝資訊、`1` 實際大小 `1:1`。
 
 ---
@@ -50,7 +50,7 @@ This repository hosts **ready-to-use releases and documentation only** (source c
 
 ## System Requirements
 
-- Windows 10 (22H2 / Build 19045+) or Windows 11 (x64) with AVX2 CPU and Direct3D 11 GPU.
+- Windows 10 (22H2 / Build 19045+) or Windows 11 (x64, SSE2 baseline with automatic AVX2 runtime acceleration) and Direct3D 11 GPU.
 
 ## Highlights
 
@@ -62,5 +62,5 @@ This repository hosts **ready-to-use releases and documentation only** (source c
 
 ## Quick Start
 
-1. **Installer (Recommended)**: Run `SummerView_Setup_4.7.4.exe` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases) (no admin required).
-2. **Portable**: Extract `SummerView-4.7.4-win-x64-portable.zip` to any folder and launch `Win10ImageViewer.exe` (keep `codecs\` alongside it).
+1. **Installer (Recommended)**: Run `SummerView_Setup_5.0.0.exe` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases) (no admin required).
+2. **Portable**: Extract `SummerView-5.0.0-win-x64-portable.zip` to any folder and launch `Win10ImageViewer.exe` (keep `codecs\` alongside it).
