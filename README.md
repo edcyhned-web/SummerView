@@ -29,8 +29,8 @@
 
 ## 快速下載與開始
 
-1. **安裝版（推薦）**：下載 `SummerView_Setup_5.0.0.exe` 直接執行（免系統管理員權限），可一併註冊為 Windows 預設相片檢視器選項與檔案總管縮圖。
-2. **免安裝攜帶版**：下載 `SummerView-5.0.0-win-x64-portable.zip`，解壓縮至任意資料夾後執行 `Win10ImageViewer.exe`（請保留同層 `codecs\` 資料夾）。
+1. **安裝版（推薦）**：下載 `SummerView_Setup_5.0.1.exe` 直接執行（免系統管理員權限），可一併註冊為 Windows 預設相片檢視器選項與檔案總管縮圖。
+2. **免安裝攜帶版**：下載 `SummerView-5.0.1-win-x64-portable.zip`，解壓縮至任意資料夾後執行 `Win10ImageViewer.exe`（請保留同層 `codecs\` 資料夾）。
 3. 常用快捷鍵：`F1` 說明、`F5` 設定、`Ctrl+K` 搜尋功能、`Shift+G` 照片牆、`I` 拍攝資訊、`1` 實際大小 `1:1`。
 
 ---
@@ -62,5 +62,5 @@ This repository hosts **ready-to-use releases and documentation only** (source c
 
 ## Quick Start
 
-1. **Installer (Recommended)**: Run `SummerView_Setup_5.0.0.exe` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases) (no admin required).
-2. **Portable**: Extract `SummerView-5.0.0-win-x64-portable.zip` to any folder and launch `Win10ImageViewer.exe` (keep `codecs\` alongside it).
+1. **Installer (Recommended)**: Run `SummerView_Setup_5.0.1.exe` from [**Releases**](https://github.com/edcyhned-web/SummerView/releases) (no admin required).
+2. **Portable**: Extract `SummerView-5.0.1-win-x64-portable.zip` to any folder and launch `Win10ImageViewer.exe` (keep `codecs\` alongside it).
