@@ -2,6 +2,14 @@
 
 本文件僅記錄使用者有感的功能新增與問題修復。
 
+## [5.0.0] - 2026-12-29
+
+### 新增與改進
+- **通用硬體與全更新率引擎**：純 SSE2 x64 基線搭配執行期 AVX2 加速、跨廠牌 DXVA HEVC（NVIDIA/AMD/Intel）相容性、異構 CPU E-core 背景排程與焦點遺失自動暫停，並支援 60/75/144/165/240 Hz 與 Win11 DRR 動態步調。
+- **旗艦級色彩科學與狀態徽章**：`49^3` Sakamoto 四面體 3D LUT、解析式 OKLab 色域壓縮、真實 RGBA Kaiser mip-chain 與 EWA Robidoux 縮放、Win11 24H2/25H2 ACM 感測與跨螢幕 HDR/SDR 自動重建，並新增可切換的克制型暗房色域/HDR/LIVE 徽章。
+- **穩定性與安全加固**：多程序 A/B superblock 快取保護、CRC32C 硬體加速、2026 解碼器安全底線（libheif / libde265 / libavif / libjxl / lcms2 / libraw / zlib）、Ultra HDR 雙幀無損旋轉與保留動態照片、全品牌 Live/Motion Photo 記憶體內非同步解析與播放。
+- **效能與體驗**：冷啟動輔助著色器延遲載入、SSE2 ASCII 自然排序、零個資診斷報告複製與照片牆右側捲動條即時縮圖預取。
+
 ## [4.7.4] - 2026-12-29（Public Beta）
 
 ### 新增與改進
