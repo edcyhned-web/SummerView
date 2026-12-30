@@ -7,19 +7,19 @@ SummerView 為閉源免費發行版，零廣告、零遙測，預設不會自動
 下載後建議在 PowerShell 比對官方雜湊值，確認檔案完整且未被竄改：
 
 ```powershell
-Get-FileHash .\SummerView_Setup_5.0.0.exe -Algorithm SHA256
-Get-FileHash .\SummerView-5.0.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\SummerView_Setup_5.0.1.exe -Algorithm SHA256
+Get-FileHash .\SummerView-5.0.1-win-x64-portable.zip -Algorithm SHA256
 ```
 
-**最新版本（`v5.0.0`）校驗碼**：
-- `SummerView_Setup_5.0.0.exe`（`6.12 MB`）：`9F0936BF828ADFF38E891AF5229BD360A927FE81D3E7F96211D23F1EE4340174`
-- `SummerView-5.0.0-win-x64-portable.zip`（`5.74 MB`）：`D083B804E4095147FE1BE6630D2AABB78DE805213363128124EA089A873E8F7E`
+**最新版本（`v5.0.1`）校驗碼**：
+- `SummerView_Setup_5.0.1.exe`（`6.25 MB`）：`73685B5D6186FB3369CC900F7AD2106DAE5124CA00C01A4C0A513FDE70E78E81`
+- `SummerView-5.0.1-win-x64-portable.zip`（`5.87 MB`）：`DCADEB23EC38749C60EF72AFBCCFDF78559C0442F048D0B1224CEE3F782AEFCB`
 
 完整檔案清單的雜湊請見 Release 頁面附上的 `SHA256SUMS.txt`。主程式與隨附元件亦內建完整性保護，若檔案遭任意替換或竄改將會提示並停止載入。
 
 ## 2. Windows SmartScreen 提示說明
 
-目前 v5.0.0 發行版尚未附加商業程式碼簽章憑證，首次執行時 Windows SmartScreen 可能會顯示「未知的發行者」。請先核對上方 `SHA-256` 校驗碼確認無誤後，再點選「其他資訊 → 仍要執行」。
+目前 v5.0.1 發行版尚未附加商業程式碼簽章憑證，首次執行時 Windows SmartScreen 可能會顯示「未知的發行者」。請先核對上方 `SHA-256` 校驗碼確認無誤後，再點選「其他資訊 → 仍要執行」。
 
 ## 3. 問題回報
 
