@@ -19,7 +19,7 @@ Get-FileHash .\SummerView-5.0.0-win-x64-portable.zip -Algorithm SHA256
 
 ## 2. Windows SmartScreen 提示說明
 
-目前 Public Beta 尚未附加商業程式碼簽章憑證，首次執行時 Windows SmartScreen 可能會顯示「未知的發行者」。請先核對上方 `SHA-256` 校驗碼確認無誤後，再點選「其他資訊 → 仍要執行」。
+目前 v5.0.0 發行版尚未附加商業程式碼簽章憑證，首次執行時 Windows SmartScreen 可能會顯示「未知的發行者」。請先核對上方 `SHA-256` 校驗碼確認無誤後，再點選「其他資訊 → 仍要執行」。
 
 ## 3. 問題回報
 
@@ -32,5 +32,5 @@ Get-FileHash .\SummerView-5.0.0-win-x64-portable.zip -Algorithm SHA256
 SummerView is distributed as ready-to-use binaries with zero ads, zero telemetry, and no automatic background network activity. All files, settings, and virtual albums stay local on your PC.
 
 - Verify downloads with PowerShell `Get-FileHash <file> -Algorithm SHA256` against the hashes above or `SHA256SUMS.txt`.
-- Because Public Beta builds are not yet commercially code-signed, Windows SmartScreen may show an "Unknown publisher" prompt on first launch; verify the checksum before running.
+- Because current releases are not yet commercially code-signed, Windows SmartScreen may show an "Unknown publisher" prompt on first launch; verify the checksum before running.
 - Report crashes or security issues via [**GitHub Issues**](https://github.com/edcyhned-web/SummerView/issues) without attaching sensitive personal photos.
