@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隱私權政策 — SummerView</title>
+  <meta name="description" content="SummerView 隱私權政策：純本機離線運作、零廣告、零遙測、不收集任何個人資料或照片。">
+  <link rel="icon" type="image/x-icon" href="assets/app.ico">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SummerView">
+        <img src="assets/icon.png" alt="SummerView 圖示" width="28" height="28">
+        <span>SummerView</span>
+      </a>
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換主題">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <a class="back-link" href="index.html" data-i18n="privBack">← 返回 SummerView 首頁</a>
+    <h1 data-i18n="privTitle">隱私權政策</h1>
+    <p class="doc-updated" data-i18n="privUpdated">最後更新：2026-12-31</p>
+
+    <section class="doc-card">
+      <h2 data-i18n="priv1Title">一句話摘要</h2>
+      <p data-i18n="priv1Body">SummerView 是一款完全在你的電腦本機運行的 Windows 相片檢視器。我們不要求註冊帳號、不內嵌廣告、不植入統計或遙測程式，也不會上傳或收集你的照片、檔名或任何個人資料。</p>
+    </section>
+
+    <section class="doc-card">
+      <h2 data-i18n="priv2Title">資料會存在哪裡？</h2>
+      <ul>
+        <li data-i18n="priv2Item1">一般安裝版：設定、縮圖快取與虛擬相簿紀錄（homehub.bin）僅儲存在你的電腦 %LOCALAPPDATA%\Win10ImageViewer\ 目錄中。</li>
+        <li data-i18n="priv2Item2">攜帶模式（同層存在 portable.flag）：所有資料僅儲存在程式資料夾內的 data\ 目錄。</li>
+        <li data-i18n="priv2Item3">文字辨識（OCR）功能直接呼叫 Windows 內建的離線辨識元件，影像不會離開你的電腦。</li>
+        <li data-i18n="priv2Item4">你可以隨時刪除本地資料夾或使用內建備份／清除快取功能，完全掌握自己的資料。</li>
+      </ul>
+    </section>
+
+    <section class="doc-card">
+      <h2 data-i18n="priv3Title">網路連線說明</h2>
+      <ul>
+        <li data-i18n="priv3Item1">一般看圖、整理相簿與使用各項工具時，SummerView 不會自動發起背景網路連線。</li>
+        <li data-i18n="priv3Item2">獨立下載版僅在你主動點擊「檢查更新」時，才會向 GitHub Releases 發出單次查詢，不夾帶個人識別資訊。</li>
+        <li data-i18n="priv3Item3">未來若發佈 Microsoft Store 版本，該版本將移除外部自動更新查詢，完全交由商店管理更新。</li>
+      </ul>
+    </section>
+
+    <section class="doc-card">
+      <h2 data-i18n="priv4Title">關於本官方網站</h2>
+      <p data-i18n="priv4Body">本網站不使用追蹤 Cookie 或第三方廣告分析腳本。你的語言偏好與深淺色主題僅儲存在瀏覽器的 localStorage 中。當你點擊下載按鈕時，會直接前往 GitHub Releases 或你選擇的備用網盤服務，該等外部服務將適用其各自的隱私權政策。</p>
+    </section>
+
+    <section class="doc-card">
+      <h2 data-i18n="priv5Title">聯絡與問題回報</h2>
+      <p>
+        <span data-i18n="priv5Body">若對本隱私權政策或軟體安全性有任何疑問，歡迎前往官方 GitHub Issues 回報：</span>
+        <a id="privIssuesLink" href="https://github.com/edcyhned-web/SummerView/issues" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">github.com/edcyhned-web/SummerView/issues</a>
+      </p>
+      <p id="privEmailWrap" class="hidden" style="margin-bottom: 0;">
+        <a id="privEmailLink" href="#" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;"></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="yearNow">2026</span> SummerView</div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="privBackHome">首頁</a>
+        <a id="footerIssues" href="https://github.com/edcyhned-web/SummerView/issues" target="_blank" rel="noopener noreferrer" data-i18n="linkIssues">問題回報</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

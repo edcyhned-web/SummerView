@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SummerView — 輕快、安靜的 Windows 看圖軟體</title>
+  <meta name="description" content="打開就看、零廣告、不打擾的 Windows 相片檢視器。支援手機實況照片、相機 RAW、HDR、虛擬相簿整理與漫畫壓縮包，下載即用。">
+  <meta property="og:title" content="SummerView — 輕快、安靜的 Windows 看圖軟體">
+  <meta property="og:description" content="打開就看、零廣告、不打擾的 Windows 相片檢視器。支援手機實況照片、相機 RAW、虛擬相簿與日常看圖小工具。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/x-icon" href="assets/app.ico">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SummerView">
+        <img src="assets/icon.png" alt="SummerView 圖示" width="28" height="28">
+        <span>SummerView</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#features" data-i18n="navFeatures">怎麼好用</a>
+        <a href="#howto" data-i18n="navHowTo">快速上手</a>
+        <a href="#download" data-i18n="navDownload">下載</a>
+        <a href="privacy.html" data-i18n="navPrivacy">隱私權</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換主題">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">免費 · 零廣告 · 打開就能用</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">輕快、安靜，打開就能看圖</h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            專為日常看照片與整理資料夾設計的 Windows 相片檢視器。手機實況照片、相機 RAW、漫畫壓縮包直接拖進來就能看，沒有多餘視窗與廣告。
+          </p>
+
+          <div class="hero-actions">
+            <a id="heroInstallerBtn" class="btn btn-primary" href="https://github.com/edcyhned-web/SummerView/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="btnInstaller">下載安裝版 (.exe)</span>
+            </a>
+            <a id="heroPortableBtn" class="btn btn-secondary" href="https://github.com/edcyhned-web/SummerView/releases/latest">
+              <span data-i18n="btnPortable">攜帶版（免安裝）</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span id="heroVersionText">GitHub Releases · v5.0.1</span>
+            <span>·</span>
+            <span data-i18n="sysReqShort">Windows 10 / 11 (64 位元)</span>
+            <a id="heroMirrorJump" class="hero-mirror-link hidden" href="#mirrors" data-i18n="heroMirrorLink">國內網盤備用下載</a>
+          </div>
+        </div>
+
+        <!-- Interactive Clean Preview Window -->
+        <div class="preview-section">
+          <div class="preview-tabs" role="tablist" aria-label="介面預覽">
+            <button class="preview-tab active" type="button" role="tab" aria-selected="true" data-preview="viewer" data-i18n="tabViewer">單圖瀏覽與滾輪</button>
+            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="grid" data-i18n="tabGrid">照片牆搜尋</button>
+            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="albums" data-i18n="tabAlbums">虛擬相簿整理</button>
+            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="info" data-i18n="tabInfo">拍攝資訊與工具</button>
+          </div>
+
+          <div class="app-window" aria-label="SummerView 介面示意">
+            <div class="app-titlebar">
+              <div class="app-titlebar-left">
+                <img src="assets/icon.png" alt="" width="15" height="15">
+                <span class="app-titlebar-name">SummerView</span>
+                <span id="mockFilename" class="app-titlebar-file">— Sunset_Harbor.heic</span>
+              </div>
+              <div class="app-titlebar-right">
+                <span class="win-pill">Ctrl+K</span>
+                <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              </div>
+            </div>
+
+            <div class="app-stage">
+              <!-- Pane 1: Viewer + Focus-Dial -->
+              <div class="stage-pane active" data-pane="viewer">
+                <div class="viewer-canvas">
+                  <div id="mockPhotoFrame" class="photo-frame">
+                    <svg id="mockMainSvg" class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    <span id="mockLiveBadge" class="photo-badge-live">LIVE</span>
+                    <span id="mockExifPill" class="photo-exif-pill">1/250s · f/1.8 · ISO 64</span>
+                  </div>
+                </div>
+
+                <div class="focus-dial" role="group" aria-label="縮圖滾輪示意">
+                  <button class="dial-thumb active" type="button" data-scene="0" aria-label="海港日落"></button>
+                  <button class="dial-thumb" type="button" data-scene="1" aria-label="山林晨霧"></button>
+                  <button class="dial-thumb" type="button" data-scene="2" aria-label="海邊燈塔"></button>
+                  <button class="dial-thumb" type="button" data-scene="3" aria-label="雪山藍調"></button>
+                  <button class="dial-thumb" type="button" data-scene="4" aria-label="暖色街角"></button>
+                </div>
+
+                <div class="app-dock" aria-hidden="true">
+                  <span>←</span>
+                  <span>→</span>
+                  <span class="dock-sep"></span>
+                  <span>1:1</span>
+                  <span class="dock-hide-sm">↻</span>
+                  <span class="dock-hide-sm" data-i18n="dockGrid">照片牆</span>
+                  <span class="dock-sep"></span>
+                  <span>I</span>
+                  <span>★</span>
+                </div>
+              </div>
+
+              <!-- Pane 2: Grid View -->
+              <div class="stage-pane" data-pane="grid">
+                <div class="grid-pane">
+                  <div class="grid-topbar">
+                    <div class="grid-search">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                      <span data-i18n="mockSearchHint">搜尋檔名、相機、鏡頭或日期…</span>
+                    </div>
+                    <span class="win-pill" data-i18n="mockSortPill">依拍攝日期</span>
+                  </div>
+                  <div id="mockWallGrid" class="grid-wall"></div>
+                </div>
+              </div>
+
+              <!-- Pane 3: Virtual Albums -->
+              <div class="stage-pane" data-pane="albums">
+                <div class="album-pane">
+                  <div class="album-sidebar">
+                    <div class="side-item" data-i18n="sideOverview">主頁總覽</div>
+                    <div class="side-item" data-i18n="sideFolders">最近資料夾</div>
+                    <div class="side-item" data-i18n="sideRecent">最近開啟</div>
+                    <div class="side-item" data-i18n="sideFavorites">收藏照片</div>
+                    <div class="side-item active" data-i18n="sideAlbums">虛擬相簿</div>
+                  </div>
+                  <div class="album-main">
+                    <div class="album-head">
+                      <h4 data-i18n="mockAlbumHeading">我的虛擬相簿</h4>
+                      <span class="album-safe-note" data-i18n="mockAlbumSafe">不複製原圖 · 移出也不會刪除檔案</span>
+                    </div>
+                    <div id="mockAlbumCards" class="album-cards"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 4: Info Drawer -->
+              <div class="stage-pane" data-pane="info">
+                <div class="info-pane">
+                  <div class="info-photo-area">
+                    <div class="photo-frame">
+                      <svg id="mockInfoSvg" class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                    </div>
+                  </div>
+                  <div class="info-drawer">
+                    <div style="font-weight: 650; font-size: 13px;" data-i18n="mockInfoTitle">拍攝資訊 (按 I 開關)</div>
+                    <div class="exif-grid">
+                      <div class="exif-box">
+                        <div class="exif-label" data-i18n="exifShutter">快門</div>
+                        <div id="mockExifShutter" class="exif-val">1/250 s</div>
+                      </div>
+                      <div class="exif-box">
+                        <div class="exif-label" data-i18n="exifAperture">光圈</div>
+                        <div id="mockExifAperture" class="exif-val">f/1.8</div>
+                      </div>
+                      <div class="exif-box">
+                        <div class="exif-label">ISO</div>
+                        <div id="mockExifIso" class="exif-val">64</div>
+                      </div>
+                      <div class="exif-box">
+                        <div class="exif-label" data-i18n="exifFocal">焦距</div>
+                        <div id="mockExifFocal" class="exif-val">23 mm</div>
+                      </div>
+                    </div>
+                    <div class="hist-box">
+                      <div class="exif-label" data-i18n="mockHist">明暗分布</div>
+                      <div class="hist-bars" aria-hidden="true">
+                        <span style="height:18%"></span><span style="height:26%"></span><span style="height:38%"></span>
+                        <span style="height:56%"></span><span style="height:74%"></span><span style="height:88%"></span>
+                        <span style="height:79%"></span><span style="height:64%"></span><span style="height:50%"></span>
+                        <span style="height:42%"></span><span style="height:58%"></span><span style="height:71%"></span>
+                        <span style="height:48%"></span><span style="height:32%"></span><span style="height:20%"></span>
+                        <span style="height:14%"></span>
+                      </div>
+                    </div>
+                    <div style="font-size: 11.5px; color: #96a0b2;" data-i18n="mockToolHint">
+                      按 H 看直方圖 · 按 L 開放大鏡 · Ctrl+O 辨識圖中文字
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="preview-caption" data-i18n="previewCaption">
+            介面示意（點上方分頁切換視角；單圖模式下點底部小縮圖可切換照片）
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features (User-Friendly, Everyday Benefits) -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featTitle">平常看照片，就該這麼順手</h2>
+          <p data-i18n="featSub">不用學複雜設定，也不用擔心軟體拖慢電腦。你需要的小方便都放好了。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 data-i18n="f1Title">打開就看，不用等</h3>
+            <p data-i18n="f1Desc">點開大資料夾或高畫素照片都非常俐落，放大縮小不卡頓；不用額外裝任何外掛或執行環境，開機直接用。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <h3 data-i18n="f2Title">幾乎什麼圖都能直接開</h3>
+            <p data-i18n="f2Desc">日常照片、iPhone 與安卓手機的實況動態照片、主流相機 RAW、PSD、漫畫壓縮包（ZIP / CBZ），甚至 PDF 拖進來就能看。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8"></path><path d="M12 8l4 4-4 4"></path></svg>
+            </div>
+            <h3 data-i18n="f3Title">滑起來很跟手</h3>
+            <p data-i18n="f3Desc">底部有可滑動的縮圖滾輪，停下會自動收起來不擋畫面；照片牆能直接搜尋檔名、相機或日期，看漫畫也有雙頁並排模式。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h3 data-i18n="f4Title">整理照片不怕誤刪</h3>
+            <p data-i18n="f4Desc">「虛擬相簿」能跨資料夾分類精選照片，不會多佔一份硬碟空間，移出或刪相簿也不會動到原本的照片。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </div>
+            <h3 data-i18n="f5Title">日常與攝影小工具齊全</h3>
+            <p data-i18n="f5Desc">一鍵看快門光圈、離線複製圖中文字、量尺寸、畫紅框標註、順手旋轉或去除拍攝資訊；愛拍照也能快速挑片、同步修圖副檔並叫出修圖軟體。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 data-i18n="f6Title">安靜、乾淨、重視隱私</h3>
+            <p data-i18n="f6Desc">零廣告、不彈窗、不收集個人資料，預設完全離線運作。所有設定與相簿都只留在你自己的電腦裡，從網路抓的檔案也會自動隔離保護。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Steps How to Use -->
+    <section id="howto" class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="howTitle">三步就能開始用</h2>
+          <p data-i18n="howSub">介面會自動跟著 Windows 語言切換（繁中、簡中、English、日本語）。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="s1Title">下載安裝版或攜帶版</h3>
+            <p data-i18n="s1Desc">新手推薦直接執行安裝版（不需要管理員權限，升級會保留相簿）；喜歡乾淨不寫系統的人可選攜帶版，解壓後打開即可。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="s2Title">打開照片或整個資料夾</h3>
+            <p data-i18n="s2Desc">直接把照片、資料夾或漫畫壓縮包拖進視窗。想從檔案總管雙擊就開，可在主頁按「設為預設程式」再去 Windows 設定選 SummerView。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="s3Title">順手瀏覽、整理或挑片</h3>
+            <p data-i18n="s3Desc">用滾輪縮放或滑動底部縮圖條換圖；記不住快捷鍵也沒關係，隨時按 Ctrl+K 輸入關鍵字就能找到任何功能。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Everyday Helpers -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="helpers-wrap">
+          <details class="accordion">
+            <summary data-i18n="accShortcuts">常用快捷鍵速查（記這幾個就很夠用）</summary>
+            <div class="accordion-body">
+              <div class="kbd-grid">
+                <div class="kbd-row"><span data-i18n="kPrevNext">上一張 / 下一張</span><kbd>← / → / Space</kbd></div>
+                <div class="kbd-row"><span data-i18n="kGrid">打開照片牆</span><kbd>Shift + G</kbd></div>
+                <div class="kbd-row"><span data-i18n="kSearch">照片牆搜尋</span><kbd>Ctrl + F</kbd></div>
+                <div class="kbd-row"><span data-i18n="kZoom11">實際大小 / 回適應視窗</span><kbd>1 / 0</kbd></div>
+                <div class="kbd-row"><span data-i18n="kInfo">顯示拍攝資訊</span><kbd>I</kbd></div>
+                <div class="kbd-row"><span data-i18n="kPalette">搜尋所有功能</span><kbd>Ctrl + K</kbd></div>
+                <div class="kbd-row"><span data-i18n="kOcr">複製圖中文字（離線）</span><kbd>Ctrl + O</kbd></div>
+                <div class="kbd-row"><span data-i18n="kEdit">用外部修圖軟體開啟</span><kbd>E</kbd></div>
+                <div class="kbd-row"><span data-i18n="kSlide">沉浸式幻燈片</span><kbd>Ctrl + F5</kbd></div>
+                <div class="kbd-row"><span data-i18n="kSettings">偏好設定 / 說明</span><kbd>F5 / F1</kbd></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary data-i18n="accFormats">支援哪些圖片與檔案格式？</summary>
+            <div class="accordion-body">
+              <div class="format-groups">
+                <div class="format-group">
+                  <h4 data-i18n="fgCommon">日常與網頁圖片</h4>
+                  <p>JPG / JPEG、PNG、APNG、GIF、WebP、HEIC / HEIF、AVIF、JXL、BMP、TIFF、ICO、SVG、QOI、TGA</p>
+                </div>
+                <div class="format-group">
+                  <h4 data-i18n="fgLive">手機實況／動態照片</h4>
+                  <p data-i18n="fgLiveDesc">iPhone（.livp / 配對影片）、Pixel、Samsung、OPPO / OnePlus、Xiaomi 等常見動態照片，打開會自動播放一次或點標籤重播。</p>
+                </div>
+                <div class="format-group">
+                  <h4 data-i18n="fgRaw">相機 RAW 原始檔</h4>
+                  <p>Sony (.ARW)、Canon (.CR3 / .CR2)、Nikon (.NEF)、Fujifilm (.RAF)、Panasonic (.RW2)、Olympus (.ORF)、DNG、Hasselblad、Leica、Pentax、GoPro 等</p>
+                </div>
+                <div class="format-group">
+                  <h4 data-i18n="fgMore">修圖檔、漫畫包與其他</h4>
+                  <p>PSD / PSB、HDR / EXR、DDS、ZIP / CBZ 漫畫壓縮包、PDF 檢視，並可讀取 SD WebUI / ComfyUI 繪圖參數。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary data-i18n="accFaq">常見小問題</summary>
+            <div class="accordion-body" style="padding-top: 14px;">
+              <p><strong data-i18n="faq1Q">下載後 Windows 提示「已保護您的電腦」怎麼辦？</strong><br>
+              <span data-i18n="faq1A">因為目前屬於公開測試版，尚未購買商業程式碼簽章憑證，系統會提示未知發行者。從官方 GitHub Releases 或下方指定網盤下載並核對 SHA-256 後，點選「其他資訊 → 仍要執行」即可。</span></p>
+              <p><strong data-i18n="faq2Q">攜帶版要注意什麼？</strong><br>
+              <span data-i18n="faq2A">解壓縮後請保持 codecs 資料夾和主程式在同一層，才能正常開啟 HEIC、AVIF、RAW 等格式。如果需要把設定與相簿全放進同資料夾，建立一個空的 portable.flag 檔案即可。</span></p>
+              <p style="margin-bottom:0;"><strong data-i18n="faq3Q">從虛擬相簿移除照片，會刪掉原圖嗎？</strong><br>
+              <span data-i18n="faq3A">不會。虛擬相簿只記錄照片的位置，移除或刪除相簿時，原本硬碟裡的照片都會完整保留。</span></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-box">
+          <div class="section-head" style="margin-bottom: 10px;">
+            <h2 data-i18n="dlTitle">下載 SummerView</h2>
+            <p data-i18n="dlSub">預設直接透過 GitHub Releases 下載，免費、無捆綁軟體。</p>
+          </div>
+
+          <div class="download-cards">
+            <div class="dl-card recommended">
+              <span class="dl-tag" data-i18n="dlTagRec">推薦一般用戶</span>
+              <h3 data-i18n="dlInstTitle">安裝版 (.exe)</h3>
+              <p data-i18n="dlInstDesc">免系統管理員權限，自動建立捷徑並可選擇註冊 Windows 預設相片檢視器與檔案總管縮圖，日後升級完整保留你的設定與相簿。</p>
+              <div id="instFileMeta" class="dl-file-info">SummerView_Setup_5.0.1.exe · 6.2 MB</div>
+              <a id="dlInstallerBtn" class="btn btn-primary" href="https://github.com/edcyhned-web/SummerView/releases/latest">
+                <span data-i18n="dlInstBtn">前往 GitHub 下載安裝版</span>
+              </a>
+            </div>
+
+            <div class="dl-card">
+              <span class="dl-tag" style="color: var(--text-muted); border-color: var(--border-strong);" data-i18n="dlTagPort">免安裝 / 隨身攜帶</span>
+              <h3 data-i18n="dlPortTitle">攜帶版 (.zip)</h3>
+              <p data-i18n="dlPortDesc">解壓縮到任意可寫入的資料夾就能打開（請保留同層的 codecs 資料夾）。適合放在隨身碟或不想寫入系統的人。</p>
+              <div id="portFileMeta" class="dl-file-info">SummerView-5.0.1-win-x64-portable.zip · 5.9 MB</div>
+              <a id="dlPortableBtn" class="btn btn-secondary" href="https://github.com/edcyhned-web/SummerView/releases/latest">
+                <span data-i18n="dlPortBtn">前往 GitHub 下載攜帶版</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Optional China Mirrors (hidden automatically when site-config.js mirrors[] is empty) -->
+          <div id="mirrors" class="mirrors-panel hidden">
+            <h4 data-i18n="mirrorTitle">國內備用網盤下載</h4>
+            <p data-i18n="mirrorSub">如果 GitHub 下載速度較慢，也可以使用以下備用網盤。</p>
+            <div id="mirrorsList" class="mirrors-list"></div>
+          </div>
+
+          <div class="smartscreen-note" data-i18n="sysNote">
+            系統需求：Windows 10（22H2 以上）或 Windows 11，64 位元（x64）與支援 Direct3D 11 的顯示卡。
+          </div>
+
+          <div class="download-foot">
+            <span id="dlVersionMeta">目前線上版本：v5.0.1</span>
+            <div class="download-foot-links">
+              <a id="linkAllReleases" href="https://github.com/edcyhned-web/SummerView/releases" target="_blank" rel="noopener noreferrer" data-i18n="linkReleases">所有版本</a>
+              <a id="linkChangelog" href="https://github.com/edcyhned-web/SummerView/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="linkChangelog">更新日誌</a>
+              <a id="linkSecurity" href="https://github.com/edcyhned-web/SummerView/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="linkSecurity">校驗與安全說明</a>
+              <a id="linkIssues" href="https://github.com/edcyhned-web/SummerView/issues" target="_blank" rel="noopener noreferrer" data-i18n="linkIssues">問題回報</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="yearNow">2026</span> SummerView · <span data-i18n="footerTag">專注、安靜的 Windows 看圖體驗</span></div>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="navPrivacy">隱私權政策</a>
+        <a id="footerManual" href="https://github.com/edcyhned-web/SummerView/blob/main/USER_MANUAL.md" target="_blank" rel="noopener noreferrer" data-i18n="footerManual">使用說明書</a>
+        <a id="footerIssues" href="https://github.com/edcyhned-web/SummerView/issues" target="_blank" rel="noopener noreferrer" data-i18n="linkIssues">問題回報</a>
+        <a id="footerEmail" class="hidden" href="#"></a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
