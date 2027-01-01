@@ -49,7 +49,20 @@
       exifFocal: "焦距",
       mockHist: "明暗分布",
       mockToolHint: "按 H 看直方圖 · 按 L 開放大鏡 · Ctrl+O 辨識圖中文字",
-      previewCaption: "介面示意（點上方分頁切換視角；單圖模式下點底部小縮圖可切換照片）",
+      exifCamera: "相機",
+      wipeOrig: "原圖",
+      wipeGraded: "調色",
+      gridDensityLabel: "密度",
+      ctrlExposure: "曝光微調 ([ / ])",
+      ctrlWipe: "原圖 / 調色對比拉條",
+      ctrlAutoHide: "閒置自動隱藏底部工具列",
+      ctrlReset: "重設",
+      ctrlOff: "關閉",
+      liveHintToast: "正在播放實況動態預覽…",
+      favAddedToast: "已加入收藏 ★",
+      favRemovedToast: "已取消收藏",
+      searchPlaceholder: "搜尋檔名、相機、鏡頭或格式…",
+      previewCaption: "試試看：直接按住底部縮圖條左右甩動滑行（含磁吸與回彈）、雙擊照片放大拖曳、點 LIVE 播動態，或拉動上方暗房拉條",
       featTitle: "平常看照片，就該這麼順手",
       featSub: "不用學複雜設定，也不用擔心軟體拖慢電腦。你需要的小方便都放好了。",
       f1Title: "打開就看，不用等",
@@ -184,7 +197,20 @@
       exifFocal: "焦距",
       mockHist: "明暗分布",
       mockToolHint: "按 H 看直方图 · 按 L 开放大镜 · Ctrl+O 识别图中文字",
-      previewCaption: "界面示意（点上方标签切换视角；单图模式下点底部小缩略图可切换照片）",
+      exifCamera: "相机",
+      wipeOrig: "原图",
+      wipeGraded: "调色",
+      gridDensityLabel: "密度",
+      ctrlExposure: "曝光微调 ([ / ])",
+      ctrlWipe: "原图 / 调色对比拉条",
+      ctrlAutoHide: "闲置自动隐藏底部工具栏",
+      ctrlReset: "重置",
+      ctrlOff: "关闭",
+      liveHintToast: "正在播放实况动态预览…",
+      favAddedToast: "已加入收藏 ★",
+      favRemovedToast: "已取消收藏",
+      searchPlaceholder: "搜索文件名、相机、镜头或格式…",
+      previewCaption: "试试看：直接按住底部缩略图条左右甩动滑行（含磁吸与回弹）、双击照片放大拖动、点 LIVE 播动态，或拖动上方暗房拉条",
       featTitle: "平时看照片，就该这么顺手",
       featSub: "不用学复杂设置，也不用担心软件拖慢电脑。你需要的小方便都放好了。",
       f1Title: "打开就看，不用等",
@@ -319,7 +345,20 @@
       exifFocal: "Focal",
       mockHist: "Tone Distribution",
       mockToolHint: "H for histogram · L for loupe · Ctrl+O for offline text copy",
-      previewCaption: "Interactive UI mockup (switch tabs above, or click thumbnails along the bottom dial)",
+      exifCamera: "Camera",
+      wipeOrig: "Original",
+      wipeGraded: "Graded",
+      gridDensityLabel: "Density",
+      ctrlExposure: "Exposure ([ / ])",
+      ctrlWipe: "Before / After Wipe",
+      ctrlAutoHide: "Auto-hide HUD when idle",
+      ctrlReset: "Reset",
+      ctrlOff: "Off",
+      liveHintToast: "Playing Live Photo preview…",
+      favAddedToast: "Added to Favorites ★",
+      favRemovedToast: "Removed from Favorites",
+      searchPlaceholder: "Search filename, camera, lens, or format…",
+      previewCaption: "Try it: fling the bottom Focus-Dial with inertia & snap, double-click to zoom & pan, click LIVE, or drag the sliders above",
       featTitle: "Everything feels effortless",
       featSub: "No complicated setup and nothing slowing your PC down—just the conveniences you actually use.",
       f1Title: "Opens immediately, no waiting",
@@ -454,7 +493,20 @@
       exifFocal: "焦点距離",
       mockHist: "明るさ分布",
       mockToolHint: "H でヒストグラム · L でルーペ · Ctrl+O で文字コピー",
-      previewCaption: "画面イメージ（上のタブや下のサムネイルをクリックして切り替えられます）",
+      exifCamera: "カメラ",
+      wipeOrig: "元画像",
+      wipeGraded: "調整後",
+      gridDensityLabel: "密度",
+      ctrlExposure: "露出補正 ([ / ])",
+      ctrlWipe: "比較スライダー",
+      ctrlAutoHide: "放置で下部バーを自動非表示",
+      ctrlReset: "リセット",
+      ctrlOff: "オフ",
+      liveHintToast: "ライブ写真を再生中…",
+      favAddedToast: "お気に入りに追加しました ★",
+      favRemovedToast: "お気に入りを解除しました",
+      searchPlaceholder: "ファイル名・カメラ・レンズ・形式で検索…",
+      previewCaption: "お試し：下のダイヤルをドラッグして慣性スクロール＆吸着、ダブルクリックで拡大、LIVE 再生、上のスライダー操作を体験できます",
       featTitle: "毎日の写真閲覧が、こんなに気軽に",
       featSub: "難しい設定はいりません。パソコンを重くせず、必要な便利さだけをまとめました。",
       f1Title: "待たずにすぐ開く",
@@ -546,114 +598,210 @@
     }
   };
 
-  // Minimalist scenic SVG artworks for the interactive preview (zero external requests, zero privacy leak)
-  const SCENES = [
+  // Curated demo photography (stored locally in assets/samples/ — zero privacy leak, fast load)
+  const PHOTOS = [
     {
+      id: "harbor",
       file: "Sunset_Harbor.heic",
+      src: "assets/samples/harbor.jpg",
+      thumb: "assets/samples/harbor_t.jpg",
       exif: "1/250s · f/1.8 · ISO 64",
       shutter: "1/250 s", aperture: "f/1.8", iso: "64", focal: "23 mm",
-      live: true,
-      tag: "LIVE",
-      svg: `<defs>
-        <linearGradient id="s0sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2c3e66"/><stop offset="45%" stop-color="#7a6489"/>
-          <stop offset="76%" stop-color="#e59a7b"/><stop offset="100%" stop-color="#f7c98b"/>
-        </linearGradient>
-        <linearGradient id="s0sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d89077"/><stop offset="45%" stop-color="#3a4c70"/><stop offset="100%" stop-color="#192234"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="290" fill="url(#s0sky)"/>
-      <circle cx="520" cy="222" r="54" fill="#ffe0a6" opacity="0.92"/>
-      <path d="M0 245 Q130 205 260 236 T520 232 T800 220 L800 292 L0 292 Z" fill="#4c4a66" opacity="0.72"/>
-      <path d="M0 265 Q180 238 350 260 T690 250 L800 262 L800 292 L0 292 Z" fill="#2c334a"/>
-      <rect y="288" width="800" height="162" fill="url(#s0sea)"/>
-      <ellipse cx="520" cy="306" rx="95" ry="6" fill="#ffd9a0" opacity="0.55"/>
-      <ellipse cx="520" cy="326" rx="68" ry="4" fill="#ffd9a0" opacity="0.35"/>
-      <ellipse cx="520" cy="350" rx="46" ry="3" fill="#ffd9a0" opacity="0.22"/>`
+      camera: "Compact 1\" Sensor",
+      live: true, tag: "LIVE", fav: true, pick: true,
+      hist: {
+        l: "M0,60 L0,52 Q24,42 54,28 T108,22 T156,30 T196,48 L220,56 L220,60 Z",
+        r: "M0,60 L0,56 Q28,48 64,20 T124,14 T168,26 T204,48 L220,55 L220,60 Z",
+        g: "M0,60 L0,54 Q26,44 58,28 T114,22 T160,36 T198,50 L220,57 L220,60 Z",
+        b: "M0,60 L0,46 Q24,26 52,20 T102,32 T148,40 T194,52 L220,58 L220,60 Z"
+      }
     },
     {
+      id: "pine",
       file: "Misty_Pine.arw",
+      src: "assets/samples/pine.jpg",
+      thumb: "assets/samples/pine_t.jpg",
       exif: "1/125s · f/4.0 · ISO 200",
       shutter: "1/125 s", aperture: "f/4.0", iso: "200", focal: "50 mm",
-      live: false,
-      tag: "RAW",
-      svg: `<defs>
-        <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7c98ad"/><stop offset="55%" stop-color="#bfd0d8"/><stop offset="100%" stop-color="#e5ecea"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#s1sky)"/>
-      <path d="M0 235 L160 155 L320 215 L490 128 L665 210 L800 165 L800 450 L0 450 Z" fill="#708b91" opacity="0.65"/>
-      <path d="M0 285 Q200 245 380 290 T800 255 L800 450 L0 450 Z" fill="#d9e4e2" opacity="0.5"/>
-      <path d="M0 320 L145 255 L290 315 L470 240 L630 305 L800 250 L800 450 L0 450 Z" fill="#3b5a52"/>
-      <path d="M0 375 L220 330 L430 380 L650 320 L800 355 L800 450 L0 450 Z" fill="#1f3530"/>`
+      camera: "Sony ILCE-7RM5",
+      live: false, tag: "RAW", fav: false, pick: true,
+      hist: {
+        l: "M0,60 L0,54 Q28,36 66,22 T124,20 T174,38 L220,54 L220,60 Z",
+        r: "M0,60 L0,56 Q32,46 72,30 T132,26 T182,42 L220,56 L220,60 Z",
+        g: "M0,60 L0,52 Q26,30 68,16 T128,18 T176,36 L220,52 L220,60 Z",
+        b: "M0,60 L0,48 Q26,28 64,20 T120,24 T172,40 L220,54 L220,60 Z"
+      }
     },
     {
+      id: "lighthouse",
       file: "Coast_Beacon.jpg",
+      src: "assets/samples/lighthouse.jpg",
+      thumb: "assets/samples/lighthouse_t.jpg",
       exif: "1/500s · f/2.8 · ISO 100",
       shutter: "1/500 s", aperture: "f/2.8", iso: "100", focal: "35 mm",
-      live: true,
-      tag: "LIVE",
-      svg: `<defs>
-        <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1f4f7a"/><stop offset="55%" stop-color="#4e89b8"/><stop offset="100%" stop-color="#c9dfec"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="295" fill="url(#s2sky)"/>
-      <circle cx="190" cy="115" r="36" fill="#fff6e0" opacity="0.85"/>
-      <rect y="295" width="800" height="155" fill="#1a4e73"/>
-      <path d="M0 320 Q180 308 360 322 T720 316 L800 320 L800 450 L0 450 Z" fill="#133a57" opacity="0.65"/>
-      <path d="M470 300 Q590 250 710 278 L800 295 L800 450 L440 450 Z" fill="#2b3d38"/>
-      <rect x="596" y="180" width="26" height="98" fill="#f3f5f8"/>
-      <rect x="596" y="205" width="26" height="20" fill="#c94b4b"/>
-      <rect x="596" y="242" width="26" height="18" fill="#c94b4b"/>
-      <polygon points="592,180 626,180 609,158" fill="#c94b4b"/>
-      <rect x="601" y="169" width="16" height="11" fill="#ffe48f"/>`
+      camera: "Full-Frame 35mm",
+      live: true, tag: "LIVE", fav: true, pick: false,
+      hist: {
+        l: "M0,60 L0,52 Q22,40 58,28 T118,16 T174,26 L220,50 L220,60 Z",
+        r: "M0,60 L0,54 Q30,42 74,26 T136,24 T182,36 L220,54 L220,60 Z",
+        g: "M0,60 L0,50 Q26,36 64,22 T124,18 T176,32 L220,52 L220,60 Z",
+        b: "M0,60 L0,46 Q24,32 58,24 T112,14 T172,20 L220,44 L220,60 Z"
+      }
     },
     {
+      id: "alpine",
       file: "Alpine_Blue.cr3",
+      src: "assets/samples/alpine.jpg",
+      thumb: "assets/samples/alpine_t.jpg",
       exif: "1/400s · f/5.6 · ISO 100",
       shutter: "1/400 s", aperture: "f/5.6", iso: "100", focal: "70 mm",
-      live: false,
-      tag: "RAW",
-      svg: `<defs>
-        <linearGradient id="s3sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#17243d"/><stop offset="60%" stop-color="#355586"/><stop offset="100%" stop-color="#8bb1d8"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#s3sky)"/>
-      <polygon points="0,335 190,150 365,285 515,115 690,260 800,195 800,450 0,450" fill="#243554"/>
-      <polygon points="515,115 470,185 515,172 560,192" fill="#e6effa" opacity="0.9"/>
-      <polygon points="190,150 155,205 194,195 228,210" fill="#dbe7f5" opacity="0.82"/>
-      <rect y="330" width="800" height="120" fill="#182740"/>
-      <path d="M0 365 Q240 342 460 368 T800 356" stroke="#7aa4d4" stroke-width="2" fill="none" opacity="0.35"/>`
+      camera: "Canon EOS R5",
+      live: false, tag: "RAW", fav: true, pick: true,
+      hist: {
+        l: "M0,60 L0,46 Q24,22 60,18 T118,32 T174,40 L220,54 L220,60 Z",
+        r: "M0,60 L0,52 Q28,36 66,30 T124,42 T180,48 L220,57 L220,60 Z",
+        g: "M0,60 L0,48 Q26,28 62,22 T120,34 T176,42 L220,55 L220,60 Z",
+        b: "M0,60 L0,40 Q22,16 56,14 T112,24 T168,36 L220,52 L220,60 Z"
+      }
     },
     {
-      file: "Warm_Corner.jpg",
+      id: "alley",
+      file: "Rainy_Alley.jpg",
+      src: "assets/samples/alley.jpg",
+      thumb: "assets/samples/alley_t.jpg",
       exif: "1/60s · f/2.0 · ISO 400",
       shutter: "1/60 s", aperture: "f/2.0", iso: "400", focal: "28 mm",
-      live: false,
-      tag: "JPG",
-      svg: `<defs>
-        <linearGradient id="s4sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2c2438"/><stop offset="58%" stop-color="#6b4450"/><stop offset="100%" stop-color="#d88f64"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#s4sky)"/>
-      <rect x="0" y="130" width="210" height="320" fill="#25202e"/>
-      <rect x="250" y="190" width="160" height="260" fill="#322839"/>
-      <rect x="590" y="140" width="210" height="310" fill="#241e2c"/>
-      <rect x="46" y="210" width="44" height="58" rx="4" fill="#f7c47a" opacity="0.88"/>
-      <rect x="116" y="210" width="44" height="58" rx="4" fill="#f7c47a" opacity="0.5"/>
-      <rect x="642" y="220" width="52" height="72" rx="4" fill="#f7be72" opacity="0.82"/>
-      <rect y="355" width="800" height="95" fill="#1a1622"/>
-      <ellipse cx="470" cy="395" rx="180" ry="20" fill="#e6a16d" opacity="0.18"/>`
+      camera: "Leica Q3",
+      live: false, tag: "JPG", fav: false, pick: false,
+      hist: {
+        l: "M0,60 L0,34 Q22,14 54,26 T116,42 T178,52 L220,58 L220,60 Z",
+        r: "M0,60 L0,38 Q24,18 58,28 T120,38 T182,48 L220,56 L220,60 Z",
+        g: "M0,60 L0,36 Q22,16 56,28 T118,44 T180,54 L220,58 L220,60 Z",
+        b: "M0,60 L0,30 Q20,12 52,22 T114,42 T176,54 L220,58 L220,60 Z"
+      }
+    },
+    {
+      id: "dew",
+      file: "Morning_Dew.png",
+      src: "assets/samples/dew.jpg",
+      thumb: "assets/samples/dew_t.jpg",
+      exif: "1/320s · f/2.8 · ISO 160",
+      shutter: "1/320 s", aperture: "f/2.8", iso: "160", focal: "90 mm",
+      camera: "90mm Macro",
+      live: false, tag: "PNG", fav: false, pick: true,
+      hist: {
+        l: "M0,60 L0,50 Q28,38 66,24 T124,22 T176,34 L220,52 L220,60 Z",
+        r: "M0,60 L0,54 Q30,40 68,26 T128,30 T182,44 L220,55 L220,60 Z",
+        g: "M0,60 L0,44 Q24,24 62,14 T120,18 T174,30 L220,48 L220,60 Z",
+        b: "M0,60 L0,56 Q28,46 66,38 T124,42 T180,50 L220,57 L220,60 Z"
+      }
     }
   ];
 
+  // 12-item filmstrip deck so users can really fling & feel inertia + magnetic detent snap
+  const DECK = [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5].map((pIdx, i) => ({
+    ...PHOTOS[pIdx],
+    deckIndex: i,
+    photoIndex: pIdx
+  }));
+
+  // 1:1 port of src/gfx/motion_tokens.hpp SpringState & RubberBandOffset
+  class Spring {
+    constructor(x = 0) {
+      this.x = x;
+      this.v = 0;
+      this.target = x;
+    }
+    snap(val) {
+      this.x = val;
+      this.v = 0;
+      this.target = val;
+    }
+    atRest(posEps = 0.002, velEps = 0.01) {
+      return Math.abs(this.x - this.target) < posEps && Math.abs(this.v) < velEps;
+    }
+    step(dtSec, zeta = 1.0, response = 0.18, posEps = 0.002, velEps = 0.01) {
+      const dt = Math.min(0.05, Math.max(0.0001, dtSec));
+      const resp = Math.max(0.02, response);
+      const z = Math.min(1.0, Math.max(0.05, zeta));
+      const w = (Math.PI * 2) / resp;
+      const j0 = this.x - this.target;
+      if (z >= 0.999) {
+        const j1 = this.v + j0 * w;
+        const e = Math.exp(-w * dt);
+        this.x = e * (j0 + j1 * dt) + this.target;
+        this.v = e * (this.v - j1 * w * dt);
+      } else {
+        const wd = w * Math.sqrt(1 - z * z);
+        const c = Math.cos(wd * dt);
+        const s = Math.sin(wd * dt);
+        const e = Math.exp(-z * w * dt);
+        const k = (this.v + z * w * j0) / wd;
+        this.x = this.target + e * (j0 * c + k * s);
+        this.v = e * (this.v * c - (j0 * wd + z * w * k) * s);
+      }
+      if (!Number.isFinite(this.x) || !Number.isFinite(this.v) || this.atRest(posEps, velEps)) {
+        this.snap(this.target);
+        return false;
+      }
+      return true;
+    }
+  }
+
+  function rubberBandOffset(raw) {
+    if (raw === 0) return 0;
+    return Math.sign(raw) * Math.pow(Math.abs(raw), 0.7);
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  // Physics constants mirrored from DarkroomTokens & main_decode_media.cpp
+  const DIAL_CENTER_W = 44;
+  const DIAL_CENTER_H = 44;
+  const DIAL_NARROW_W = 20;
+  const DIAL_NARROW_H = 36;
+  const DIAL_SIDE_GAP = 12;
+  const DIAL_ITEM_GAP = 3;
+  const DIAL_STEP = DIAL_NARROW_W + DIAL_ITEM_GAP; // 23px
+  const DIAL_DECEL = 2.8; // iOS exponential free-coast momentum
+
   let currentLang = "zh-Hant";
-  let currentScene = 0;
+  let currentDeckIdx = 0;
+  let activeLayerIsA = true;
+  let exposureEv = 0;
+  let wipePct = 0;
+  let rotationDeg = 0;
+  let rotSpring = new Spring(0);
+  let zoomTarget = 1.0;
+  let zoomSpring = new Spring(1.0);
+  let panX = 0;
+  let panY = 0;
+  let autoHideEnabled = false;
+  let idleTimer = null;
+
+  // Focus-Dial runtime state
+  const dial = {
+    scroll: new Spring(0),
+    gapSplitP: new Spring(1),
+    hoverWaveP: new Spring(0),
+    dragging: false,
+    coasting: false,
+    pointerId: null,
+    dragStartX: 0,
+    dragStartScroll: 0,
+    movedPx: 0,
+    rubberDip: 0,
+    hovered: false,
+    hoverSlot: -1,
+    hoverPosF: 0,
+    samples: [], // 32-sample time-windowed velocity ring
+    thumbs: [],
+    rafId: 0,
+    lastTs: 0,
+    lastShownIdx: -1
+  };
 
   function detectLang() {
     const saved = localStorage.getItem("sv_lang");
@@ -698,7 +846,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
   function applyLang(lang) {
@@ -718,139 +866,671 @@
       themeBtn.setAttribute("title", t("toggleThemeAria"));
     }
 
+    const searchInp = document.getElementById("gridSearchInput");
+    if (searchInp) searchInp.placeholder = t("searchPlaceholder");
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key) el.textContent = t(key);
     });
 
+    updateWipeUi();
     renderAlbumMockCards();
     renderVersionMeta(activeRelease);
     renderMirrors();
   }
 
-  function setScene(idx) {
-    currentScene = (idx + SCENES.length) % SCENES.length;
-    const sc = SCENES[currentScene];
-    const mainSvg = document.getElementById("mockMainSvg");
-    const infoSvg = document.getElementById("mockInfoSvg");
+  function exposureFilterCss(extraGrade = false) {
+    const b = Math.pow(2, exposureEv * 0.68);
+    if (extraGrade) {
+      return `brightness(${(b * 1.06).toFixed(3)}) contrast(1.16) saturate(1.24) sepia(0.08)`;
+    }
+    return `brightness(${b.toFixed(3)})`;
+  }
+
+  function applyImageFilters() {
+    const imgA = document.getElementById("mockMainImgA");
+    const imgB = document.getElementById("mockMainImgB");
+    const afterImg = document.getElementById("mockAfterImg");
+    const infoImg = document.getElementById("mockInfoImg");
+    const baseF = exposureFilterCss(false);
+    const gradeF = exposureFilterCss(true);
+    if (imgA) imgA.style.filter = baseF;
+    if (imgB) imgB.style.filter = baseF;
+    if (infoImg) infoImg.style.filter = baseF;
+    if (afterImg) afterImg.style.filter = gradeF;
+  }
+
+  function updatePhotoTransform() {
+    const layer = document.getElementById("photoTransformLayer");
+    const frame = document.getElementById("mockPhotoFrame");
+    const zBtn = document.getElementById("dockZoomToggle");
+    if (!layer) return;
+    const z = zoomSpring.x;
+    const r = rotSpring.x;
+    layer.style.transform = `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${z.toFixed(3)}) rotate(${r.toFixed(2)}deg)`;
+    if (frame) frame.classList.toggle("zoomed", z > 1.03);
+    if (zBtn) zBtn.textContent = z <= 1.03 ? "Fit" : `${z.toFixed(1)}×`;
+  }
+
+  function updateWipeUi() {
+    const clip = document.getElementById("photoAfterClip");
+    const div = document.getElementById("wipeDivider");
+    const tL = document.getElementById("wipeTagLeft");
+    const tR = document.getElementById("wipeTagRight");
+    const val = document.getElementById("wipeVal");
+    const active = wipePct > 0;
+
+    if (val) val.textContent = active ? `${wipePct}%` : t("ctrlOff");
+    if (!clip || !div) return;
+    if (!active) {
+      clip.style.display = "none";
+      div.classList.remove("show");
+      if (tL) tL.classList.remove("show");
+      if (tR) tR.classList.remove("show");
+    } else {
+      clip.style.display = "block";
+      clip.style.clipPath = `inset(0 0 0 ${wipePct}%)`;
+      div.style.left = `${wipePct}%`;
+      div.classList.add("show");
+      if (tL) tL.classList.add("show");
+      if (tR) tR.classList.add("show");
+    }
+  }
+
+  function showDeckPhoto(idx, instant = false) {
+    const clamped = clamp(idx, 0, DECK.length - 1);
+    currentDeckIdx = clamped;
+    const item = DECK[clamped];
+
+    const imgA = document.getElementById("mockMainImgA");
+    const imgB = document.getElementById("mockMainImgB");
+    const afterImg = document.getElementById("mockAfterImg");
+    const infoImg = document.getElementById("mockInfoImg");
     const fn = document.getElementById("mockFilename");
     const exif = document.getElementById("mockExifPill");
     const live = document.getElementById("mockLiveBadge");
+    const dialEl = document.getElementById("focusDialWrap");
+    const starBtn = document.getElementById("dockStarBtn");
 
-    if (mainSvg) mainSvg.innerHTML = sc.svg;
-    if (infoSvg) infoSvg.innerHTML = sc.svg;
-    if (fn) fn.textContent = "— " + sc.file;
-    if (exif) exif.textContent = sc.exif;
-    const eSh = document.getElementById("mockExifShutter");
-    const eAp = document.getElementById("mockExifAperture");
-    const eIso = document.getElementById("mockExifIso");
-    const eFo = document.getElementById("mockExifFocal");
-    if (eSh) eSh.textContent = sc.shutter;
-    if (eAp) eAp.textContent = sc.aperture;
-    if (eIso) eIso.textContent = sc.iso;
-    if (eFo) eFo.textContent = sc.focal;
+    if (imgA && imgB) {
+      imgA.classList.remove("live-playing");
+      imgB.classList.remove("live-playing");
+      if (instant) {
+        // Commit 7a891d7: 0ms instant cut during Focus-Dial scrub
+        imgA.classList.add("instant");
+        imgB.classList.add("instant");
+        imgA.src = item.src;
+        imgA.style.opacity = "1";
+        imgB.style.opacity = "0";
+        activeLayerIsA = true;
+      } else if (dial.lastShownIdx !== clamped) {
+        // Velvet cross-fade on single click / arrow navigation
+        imgA.classList.remove("instant");
+        imgB.classList.remove("instant");
+        const nextImg = activeLayerIsA ? imgB : imgA;
+        const prevImg = activeLayerIsA ? imgA : imgB;
+        nextImg.src = item.src;
+        nextImg.style.opacity = "1";
+        prevImg.style.opacity = "0";
+        activeLayerIsA = !activeLayerIsA;
+      }
+    }
+    if (afterImg) afterImg.src = item.src;
+    if (infoImg) infoImg.src = item.src;
+
+    if (fn) fn.textContent = `— ${item.file}`;
+    if (exif) exif.textContent = item.exif;
+    if (dialEl) dialEl.setAttribute("aria-valuenow", String(clamped + 1));
+
+    const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    setTxt("mockExifShutter", item.shutter);
+    setTxt("mockExifAperture", item.aperture);
+    setTxt("mockExifIso", item.iso);
+    setTxt("mockExifFocal", item.focal);
+    setTxt("mockExifCamera", item.camera);
+    if (item.hist) {
+      const setD = (id, d) => { const e = document.getElementById(id); if (e) e.setAttribute("d", d); };
+      setD("histPathL", item.hist.l);
+      setD("histPathR", item.hist.r);
+      setD("histPathG", item.hist.g);
+      setD("histPathB", item.hist.b);
+    }
+
     if (live) {
-      live.textContent = sc.tag;
-      live.classList.toggle("hidden", !sc.live && sc.tag === "JPG");
-      live.classList.toggle("raw-badge", !sc.live && sc.tag === "RAW");
+      live.textContent = item.tag;
+      live.classList.toggle("hidden", !item.live && item.tag !== "RAW");
+      live.classList.toggle("raw-badge", !item.live && item.tag === "RAW");
     }
-
-    const track = document.getElementById("mockDialTrack");
-    if (track) {
-      const centerSlot = 5;
-      const offsetPx = (centerSlot - currentDialSlot) * 23;
-      track.style.transform = `translateX(${offsetPx}px)`;
+    if (starBtn) {
+      starBtn.classList.toggle("saved", !!PHOTOS[item.photoIndex].fav);
     }
-
-    document.querySelectorAll("#mockDialTrack .dial-thumb").forEach((btn) => {
-      const bSlot = Number(btn.getAttribute("data-slot"));
-      btn.classList.toggle("active", bSlot === currentDialSlot);
-    });
+    dial.lastShownIdx = clamped;
+    applyImageFilters();
   }
 
-  // Authentic v5.4 Focus-Dial strip: 11 slats (5 left + center active 44x44 + 5 right)
-  const DIAL_ORDER = [3, 4, 1, 2, 3, 0, 1, 2, 3, 4, 2];
-  let currentDialSlot = 5;
+  function layoutDialFrame() {
+    const pos = dial.scroll.x;
+    const gapSplit = clamp(dial.gapSplitP.x, 0, 1);
+    const hoverWave = clamp(dial.hoverWaveP.x, 0, 1);
+    const sideExtra = (DIAL_CENTER_W * 0.5 + DIAL_SIDE_GAP - DIAL_STEP) * gapSplit;
 
-  function renderDialThumbs() {
+    for (let i = 0; i < dial.thumbs.length; i++) {
+      const btn = dial.thumbs[i];
+      const d = i - pos;
+      const absD = Math.abs(d);
+
+      // C1 continuous center focus expansion (20x36 -> 44x44)
+      const cNorm = Math.min(1, absD / 1.0);
+      const centerT = absD < 1.0 ? 0.5 * (1 + Math.cos(Math.PI * cNorm)) : 0;
+
+      // Cosine wave hover swell near pointer
+      let cursorWave = 0;
+      if (hoverWave > 0.005) {
+        const mNorm = Math.abs(i - dial.hoverPosF) / 2.6;
+        if (mNorm < 1) {
+          cursorWave = 0.5 * (1 + Math.cos(Math.PI * mNorm)) * hoverWave;
+        }
+      }
+
+      const w = DIAL_NARROW_W + (DIAL_CENTER_W - DIAL_NARROW_W) * centerT + cursorWave * 4.5;
+      const h = DIAL_NARROW_H + (DIAL_CENTER_H - DIAL_NARROW_H) * centerT + cursorWave * 5.0;
+      const partSign = d > 0 ? Math.min(1, d) : (d < 0 ? Math.max(-1, d) : 0);
+      const tx = d * DIAL_STEP + partSign * sideExtra + dial.rubberDip;
+      const liftY = -cursorWave * 4.0;
+      const op = clamp(0.45 + 0.55 * centerT + 0.25 * cursorWave - Math.max(0, absD - 6) * 0.14, 0.08, 1);
+
+      btn.style.width = `${w.toFixed(1)}px`;
+      btn.style.height = `${h.toFixed(1)}px`;
+      btn.style.opacity = op.toFixed(2);
+      btn.style.borderColor = centerT > 0.55 ? "rgba(76, 139, 245, 0.85)" : "rgba(255, 255, 255, 0.09)";
+      btn.style.transform = `translate(-50%, -50%) translate(${tx.toFixed(1)}px, ${liftY.toFixed(1)}px)`;
+      btn.style.zIndex = String(Math.round(10 + centerT * 10 + cursorWave * 5));
+    }
+  }
+
+  function ensureAnimLoop() {
+    if (dial.rafId) return;
+    dial.lastTs = performance.now();
+    const tick = (now) => {
+      const dt = clamp((now - dial.lastTs) / 1000, 0.001, 0.05);
+      dial.lastTs = now;
+      let active = false;
+
+      const moving = dial.dragging || dial.coasting;
+      dial.gapSplitP.target = moving ? 0 : 1;
+      active |= dial.gapSplitP.step(dt, 1.0, moving ? 0.11 : 0.20, 0.002, 0.01);
+
+      const allowHover = dial.hovered && !moving;
+      dial.hoverWaveP.target = allowHover ? 1 : 0;
+      active |= dial.hoverWaveP.step(dt, 1.0, 0.16, 0.002, 0.01);
+
+      if (dial.dragging) {
+        dial.coasting = false;
+        active = true;
+      } else if (dial.coasting) {
+        // Real main_decode_media.cpp exponential free-coast momentum
+        const decay = Math.exp(-DIAL_DECEL * dt);
+        let nextX = dial.scroll.x + dial.scroll.v * dt;
+        let nextV = dial.scroll.v * decay;
+        const maxIdx = DECK.length - 1;
+
+        if (nextX < 0) {
+          dial.rubberDip = clamp(rubberBandOffset(-nextX * DIAL_STEP), -24, 24);
+          nextX = 0;
+          nextV = 0;
+        } else if (nextX > maxIdx) {
+          dial.rubberDip = clamp(rubberBandOffset(-(nextX - maxIdx) * DIAL_STEP), -24, 24);
+          nextX = maxIdx;
+          nextV = 0;
+        }
+
+        dial.scroll.x = nextX;
+        dial.scroll.v = nextV;
+
+        const nearest = clamp(Math.round(nextX), 0, maxIdx);
+        if (nearest !== currentDeckIdx) {
+          showDeckPhoto(nearest, true);
+        }
+
+        // Magnetic detent snap once coast velocity slows down
+        if (Math.abs(nextV) < 1.35) {
+          dial.coasting = false;
+          dial.scroll.target = nearest;
+          dial.scroll.v = clamp(nextV, -2.0, 2.0);
+          showDeckPhoto(nearest, false);
+        }
+        active = true;
+      } else {
+        active |= dial.scroll.step(dt, 1.0, 0.16, 0.002, 0.01);
+      }
+
+      // Rubber-band bounce back
+      if (!dial.dragging && Math.abs(dial.rubberDip) > 0.1) {
+        dial.rubberDip *= Math.exp(-dt * 16);
+        if (Math.abs(dial.rubberDip) <= 0.1) dial.rubberDip = 0;
+        else active = true;
+      }
+
+      // Zoom & Rotate springs
+      if (!zoomSpring.atRest(0.002, 0.005) || !rotSpring.atRest(0.05, 0.1)) {
+        active |= zoomSpring.step(dt, 1.0, 0.18, 0.002, 0.005);
+        active |= rotSpring.step(dt, 1.0, 0.18, 0.05, 0.1);
+        updatePhotoTransform();
+      }
+
+      layoutDialFrame();
+
+      if (active) {
+        dial.rafId = requestAnimationFrame(tick);
+      } else {
+        dial.rafId = 0;
+      }
+    };
+    dial.rafId = requestAnimationFrame(tick);
+  }
+
+  function navigateDeckTo(idx, instant = false) {
+    const target = clamp(idx, 0, DECK.length - 1);
+    dial.coasting = false;
+    dial.scroll.target = target;
+    if (instant) dial.scroll.snap(target);
+    showDeckPhoto(target, instant);
+    ensureAnimLoop();
+  }
+
+  function updateHoverPill(slotIdx) {
+    const pill = document.getElementById("dialHoverPill");
+    if (!pill) return;
+    if (slotIdx < 0 || slotIdx >= DECK.length || dial.dragging || dial.coasting) {
+      pill.classList.remove("show");
+      return;
+    }
+    pill.textContent = `${DECK[slotIdx].file} · ${slotIdx + 1}/${DECK.length}`;
+    pill.classList.add("show");
+  }
+
+  function initFocusDial() {
+    const wrap = document.getElementById("focusDialWrap");
     const track = document.getElementById("mockDialTrack");
-    if (!track) return;
+    if (!wrap || !track) return;
+
     track.innerHTML = "";
-    DIAL_ORDER.forEach((sceneIdx, slotIdx) => {
-      const sc = SCENES[sceneIdx];
+    dial.thumbs = [];
+    DECK.forEach((item, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "dial-thumb" + (slotIdx === currentDialSlot ? " active" : "");
-      btn.setAttribute("data-slot", String(slotIdx));
-      btn.setAttribute("data-scene", String(sceneIdx));
-      btn.setAttribute("aria-label", sc.file);
-      btn.innerHTML = `<svg class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>`;
-      btn.addEventListener("click", () => {
-        currentDialSlot = slotIdx;
-        setScene(sceneIdx);
-      });
+      btn.className = "dial-thumb";
+      btn.setAttribute("aria-label", item.file);
+      btn.innerHTML = `<img src="${item.thumb}" alt="" loading="lazy">`;
       track.appendChild(btn);
+      dial.thumbs.push(btn);
     });
-    currentScene = DIAL_ORDER[currentDialSlot];
+
+    // Pointer events for 1:1 rigid dragging + 32-sample time-windowed velocity ring
+    wrap.addEventListener("pointerdown", (e) => {
+      wakeHud();
+      dial.dragging = true;
+      dial.coasting = false;
+      dial.pointerId = e.pointerId;
+      dial.dragStartX = e.clientX;
+      dial.dragStartScroll = dial.scroll.x;
+      dial.movedPx = 0;
+      dial.samples = [{ x: e.clientX, t: performance.now() }];
+      wrap.classList.add("dragging");
+      wrap.setPointerCapture(e.pointerId);
+      updateHoverPill(-1);
+      ensureAnimLoop();
+    });
+
+    wrap.addEventListener("pointermove", (e) => {
+      wakeHud();
+      const rect = wrap.getBoundingClientRect();
+      const relX = e.clientX - (rect.left + rect.width * 0.5);
+      dial.hoverPosF = dial.scroll.x + relX / DIAL_STEP;
+      const nearSlot = clamp(Math.round(dial.hoverPosF), 0, DECK.length - 1);
+      dial.hovered = true;
+      dial.hoverSlot = nearSlot;
+
+      if (dial.dragging && e.pointerId === dial.pointerId) {
+        const dx = e.clientX - dial.dragStartX;
+        dial.movedPx = Math.max(dial.movedPx, Math.abs(dx));
+        const raw = dial.dragStartScroll - dx / DIAL_STEP;
+        const maxIdx = DECK.length - 1;
+        if (raw < 0) {
+          dial.scroll.x = 0;
+          dial.rubberDip = clamp(rubberBandOffset(-raw * DIAL_STEP), -24, 24);
+        } else if (raw > maxIdx) {
+          dial.scroll.x = maxIdx;
+          dial.rubberDip = clamp(rubberBandOffset(-(raw - maxIdx) * DIAL_STEP), -24, 24);
+        } else {
+          dial.scroll.x = raw;
+          dial.rubberDip = 0;
+        }
+        const snapped = clamp(Math.round(dial.scroll.x), 0, maxIdx);
+        if (snapped !== currentDeckIdx) {
+          showDeckPhoto(snapped, true); // 0ms instant scrub preview
+        }
+        const now = performance.now();
+        dial.samples.push({ x: e.clientX, t: now });
+        if (dial.samples.length > 32) dial.samples.shift();
+        ensureAnimLoop();
+      } else {
+        updateHoverPill(nearSlot);
+        ensureAnimLoop();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dial.dragging || e.pointerId !== dial.pointerId) return;
+      dial.dragging = false;
+      wrap.classList.remove("dragging");
+      try { wrap.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      // If it was a short tap/click on a slat, center smoothly to that slat
+      if (dial.movedPx < 6) {
+        const rect = wrap.getBoundingClientRect();
+        const relX = e.clientX - (rect.left + rect.width * 0.5);
+        const sideExtra = (DIAL_CENTER_W * 0.5 + DIAL_SIDE_GAP - DIAL_STEP) * dial.gapSplitP.x;
+        let bestSlot = currentDeckIdx;
+        let bestDist = Infinity;
+        for (let i = 0; i < DECK.length; i++) {
+          const d = i - dial.scroll.x;
+          const partSign = d > 0 ? Math.min(1, d) : (d < 0 ? Math.max(-1, d) : 0);
+          const cx = d * DIAL_STEP + partSign * sideExtra;
+          const dist = Math.abs(relX - cx);
+          if (dist < bestDist) { bestDist = dist; bestSlot = i; }
+        }
+        navigateDeckTo(bestSlot, false);
+        return;
+      }
+
+      // Compute velocity over last ~110ms window
+      const now = performance.now();
+      let oldest = dial.samples[dial.samples.length - 1];
+      for (let i = dial.samples.length - 1; i >= 0; i--) {
+        if (now - dial.samples[i].t <= 110) oldest = dial.samples[i];
+        else break;
+      }
+      const newest = dial.samples[dial.samples.length - 1];
+      const dtSec = Math.max(0.012, (newest.t - oldest.t) / 1000);
+      const pxPerSec = (newest.x - oldest.x) / dtSec;
+      const idxPerSec = clamp(-pxPerSec / DIAL_STEP, -26, 26);
+
+      if (Math.abs(idxPerSec) > 1.5) {
+        dial.scroll.v = idxPerSec;
+        dial.coasting = true;
+      } else {
+        navigateDeckTo(Math.round(dial.scroll.x), false);
+      }
+      ensureAnimLoop();
+    };
+
+    wrap.addEventListener("pointerup", endDrag);
+    wrap.addEventListener("pointercancel", endDrag);
+    wrap.addEventListener("pointerleave", () => {
+      dial.hovered = false;
+      dial.hoverSlot = -1;
+      updateHoverPill(-1);
+      ensureAnimLoop();
+    });
+
+    wrap.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      wakeHud();
+      const step = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) > 0 ? 1 : -1;
+      const nextIdx = clamp(currentDeckIdx + step, 0, DECK.length - 1);
+      navigateDeckTo(nextIdx, false);
+      dial.hoverPosF = nextIdx;
+      dial.hoverSlot = nextIdx;
+      updateHoverPill(nextIdx);
+    }, { passive: false });
+
+    wrap.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); navigateDeckTo(currentDeckIdx - 1, false); }
+      if (e.key === "ArrowRight") { e.preventDefault(); navigateDeckTo(currentDeckIdx + 1, false); }
+    });
+
+    layoutDialFrame();
+  }
+
+  function wakeHud() {
+    const dEl = document.getElementById("focusDialWrap");
+    const dockEl = document.getElementById("appDock");
+    if (dEl) dEl.classList.remove("hud-hidden");
+    if (dockEl) dockEl.classList.remove("hud-hidden");
+    clearTimeout(idleTimer);
+    if (autoHideEnabled) {
+      idleTimer = setTimeout(() => {
+        if (!dial.dragging && !dial.hovered) {
+          if (dEl) dEl.classList.add("hud-hidden");
+          if (dockEl) dockEl.classList.add("hud-hidden");
+          updateHoverPill(-1);
+        }
+      }, 1500);
+    }
+  }
+
+  function initInteractiveViewer() {
+    const frame = document.getElementById("mockPhotoFrame");
+    const stage = document.getElementById("appStage");
+
+    if (stage) {
+      stage.addEventListener("pointermove", wakeHud);
+      stage.addEventListener("pointerdown", wakeHud);
+    }
+
+    // Zoom & pan on main photo frame
+    if (frame) {
+      let panning = false, pStartX = 0, pStartY = 0, startPanX = 0, startPanY = 0;
+      frame.addEventListener("dblclick", (e) => {
+        if (e.target.closest("#mockLiveBadge")) return;
+        zoomTarget = zoomTarget > 1.05 ? 1.0 : 1.85;
+        zoomSpring.target = zoomTarget;
+        if (zoomTarget === 1.0) { panX = 0; panY = 0; }
+        ensureAnimLoop();
+      });
+      frame.addEventListener("pointerdown", (e) => {
+        if (zoomSpring.x <= 1.03 || e.target.closest("#mockLiveBadge")) return;
+        panning = true;
+        pStartX = e.clientX;
+        pStartY = e.clientY;
+        startPanX = panX;
+        startPanY = panY;
+        frame.setPointerCapture(e.pointerId);
+      });
+      frame.addEventListener("pointermove", (e) => {
+        if (!panning) return;
+        const maxX = (zoomSpring.x - 1) * frame.clientWidth * 0.48;
+        const maxY = (zoomSpring.x - 1) * frame.clientHeight * 0.48;
+        panX = clamp(startPanX + (e.clientX - pStartX), -maxX, maxX);
+        panY = clamp(startPanY + (e.clientY - pStartY), -maxY, maxY);
+        updatePhotoTransform();
+      });
+      const stopPan = () => { panning = false; };
+      frame.addEventListener("pointerup", stopPan);
+      frame.addEventListener("pointercancel", stopPan);
+    }
+
+    // Live photo micro-animation trigger
+    const liveBtn = document.getElementById("mockLiveBadge");
+    if (liveBtn) {
+      liveBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const curImg = activeLayerIsA ? document.getElementById("mockMainImgA") : document.getElementById("mockMainImgB");
+        if (!curImg) return;
+        if (DECK[currentDeckIdx].live) {
+          curImg.classList.remove("live-playing");
+          void curImg.offsetWidth;
+          curImg.classList.add("live-playing");
+          showToast(t("liveHintToast"));
+        }
+      });
+    }
+
+    // Dock controls
+    const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+    bind("dockPrev", () => navigateDeckTo(currentDeckIdx - 1, false));
+    bind("dockNext", () => navigateDeckTo(currentDeckIdx + 1, false));
+    bind("dockZoomIn", () => {
+      zoomTarget = clamp(zoomTarget + 0.4, 1.0, 2.6);
+      zoomSpring.target = zoomTarget;
+      ensureAnimLoop();
+    });
+    bind("dockZoomOut", () => {
+      zoomTarget = clamp(zoomTarget - 0.4, 1.0, 2.6);
+      zoomSpring.target = zoomTarget;
+      if (zoomTarget === 1.0) { panX = 0; panY = 0; }
+      ensureAnimLoop();
+    });
+    bind("dockZoomToggle", () => {
+      zoomTarget = zoomTarget > 1.05 ? 1.0 : 1.85;
+      zoomSpring.target = zoomTarget;
+      if (zoomTarget === 1.0) { panX = 0; panY = 0; }
+      ensureAnimLoop();
+    });
+    bind("dockRotate", () => {
+      rotationDeg += 90;
+      rotSpring.target = rotationDeg;
+      ensureAnimLoop();
+    });
+    bind("dockGridBtn", () => switchTab("grid"));
+    bind("dockInfoBtn", () => switchTab("info"));
+    bind("dockStarBtn", () => {
+      const pIdx = DECK[currentDeckIdx].photoIndex;
+      PHOTOS[pIdx].fav = !PHOTOS[pIdx].fav;
+      const btn = document.getElementById("dockStarBtn");
+      if (btn) {
+        btn.classList.toggle("saved", PHOTOS[pIdx].fav);
+        btn.classList.remove("pop");
+        void btn.offsetWidth;
+        btn.classList.add("pop");
+        setTimeout(() => btn.classList.remove("pop"), 220);
+      }
+      showToast(PHOTOS[pIdx].fav ? t("favAddedToast") : t("favRemovedToast"));
+    });
+
+    // Darkroom Sliders Bar
+    const expSlider = document.getElementById("exposureSlider");
+    const expVal = document.getElementById("exposureVal");
+    const updateExp = (v) => {
+      exposureEv = parseFloat(v) || 0;
+      if (expSlider) expSlider.value = String(exposureEv);
+      if (expVal) expVal.textContent = `${exposureEv > 0 ? "+" : ""}${exposureEv.toFixed(1)} EV`;
+      applyImageFilters();
+    };
+    if (expSlider) expSlider.addEventListener("input", (e) => updateExp(e.target.value));
+    bind("exposureReset", () => updateExp(0));
+
+    const wipeSlider = document.getElementById("wipeSlider");
+    if (wipeSlider) {
+      wipeSlider.addEventListener("input", (e) => {
+        wipePct = parseInt(e.target.value, 10) || 0;
+        updateWipeUi();
+      });
+    }
+    bind("wipeReset", () => {
+      wipePct = 0;
+      if (wipeSlider) wipeSlider.value = "0";
+      updateWipeUi();
+    });
+
+    const autoBtn = document.getElementById("autoHideToggle");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", () => {
+        autoHideEnabled = !autoHideEnabled;
+        autoBtn.classList.toggle("on", autoHideEnabled);
+        autoBtn.setAttribute("aria-checked", autoHideEnabled ? "true" : "false");
+        wakeHud();
+      });
+    }
+  }
+
+  function switchTab(target) {
+    document.querySelectorAll(".preview-tab").forEach((x) => {
+      const active = x.getAttribute("data-preview") === target;
+      x.classList.toggle("active", active);
+      x.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".stage-pane").forEach((p) => {
+      p.classList.toggle("active", p.getAttribute("data-pane") === target);
+    });
+    if (target === "viewer") {
+      layoutDialFrame();
+      wakeHud();
+    }
   }
 
   function renderWallMock() {
     const grid = document.getElementById("mockWallGrid");
+    const search = (document.getElementById("gridSearchInput")?.value || "").trim().toLowerCase();
+    const density = parseInt(document.getElementById("gridDensitySlider")?.value || "4", 10);
     if (!grid) return;
-    const order = [0, 1, 2, 3, 4, 2, 0, 1];
-    grid.innerHTML = order
-      .map((sIdx, i) => {
-        const sc = SCENES[sIdx];
-        const cls = i === 1 ? "wall-tile selected" : "wall-tile";
-        const tag = sc.tag && sc.tag !== "JPG" ? `<span class="tile-tag">${sc.tag}</span>` : "";
-        const pick = (i === 0 || i === 1 || i === 5) ? `<span class="tile-pick-dot" aria-hidden="true"></span>` : "";
-        return `<div class="${cls}">
-          <div class="wall-tile-img">
-            <svg class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>
-            ${tag}${pick}
-          </div>
-          <div class="wall-tile-label">${sc.file}</div>
-        </div>`;
-      })
-      .join("");
+
+    grid.style.gridTemplateColumns = `repeat(${density}, 1fr)`;
+    const dVal = document.getElementById("gridDensityVal");
+    if (dVal) dVal.textContent = String(density);
+
+    const list = PHOTOS.concat(PHOTOS.slice(0, 2)).filter((p) => {
+      if (!search) return true;
+      return `${p.file} ${p.tag} ${p.camera}`.toLowerCase().includes(search);
+    });
+
+    grid.innerHTML = "";
+    list.forEach((p, i) => {
+      const tile = document.createElement("div");
+      tile.className = "wall-tile" + (PHOTOS[DECK[currentDeckIdx].photoIndex].id === p.id && i < 6 ? " selected" : "");
+      const tag = p.tag && p.tag !== "JPG" ? `<span class="tile-tag">${p.tag}</span>` : "";
+      const pick = p.pick ? `<span class="tile-pick-dot" aria-hidden="true"></span>` : "";
+      tile.innerHTML = `<div class="wall-tile-img">
+          <img src="${p.thumb}" alt="${p.file}" loading="lazy">
+          ${tag}${pick}
+        </div>
+        <div class="wall-tile-label">${p.file}</div>`;
+      tile.addEventListener("click", () => {
+        const idx = DECK.findIndex((d) => d.id === p.id);
+        switchTab("viewer");
+        if (idx >= 0) navigateDeckTo(idx, false);
+      });
+      grid.appendChild(tile);
+    });
+  }
+
+  function initGridControls() {
+    const inp = document.getElementById("gridSearchInput");
+    const sld = document.getElementById("gridDensitySlider");
+    if (inp) inp.addEventListener("input", renderWallMock);
+    if (sld) sld.addEventListener("input", renderWallMock);
   }
 
   function renderAlbumMockCards() {
     const wrap = document.getElementById("mockAlbumCards");
     if (!wrap) return;
     const items = [
-      { scene: 2, title: t("album1Title"), sub: t("album1Sub") },
-      { scene: 3, title: t("album2Title"), sub: t("album2Sub") },
-      { scene: 0, title: t("album3Title"), sub: t("album3Sub") }
+      { photo: 2, title: t("album1Title"), sub: t("album1Sub") },
+      { photo: 3, title: t("album2Title"), sub: t("album2Sub") },
+      { photo: 0, title: t("album3Title"), sub: t("album3Sub") }
     ];
-    wrap.innerHTML = items
-      .map(
-        (it) => `<div class="album-card">
-          <div class="album-cover"><svg class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[it.scene].svg}</svg></div>
-          <div class="album-card-body">
-            <div class="album-card-title">${it.title}</div>
-            <div class="album-card-sub">${it.sub}</div>
-          </div>
-        </div>`
-      )
-      .join("");
+    wrap.innerHTML = "";
+    items.forEach((it) => {
+      const card = document.createElement("div");
+      card.className = "album-card";
+      card.innerHTML = `<div class="album-cover"><img src="${PHOTOS[it.photo].thumb}" alt="${it.title}" loading="lazy"></div>
+        <div class="album-card-body">
+          <div class="album-card-title">${it.title}</div>
+          <div class="album-card-sub">${it.sub}</div>
+        </div>`;
+      card.addEventListener("click", () => {
+        switchTab("viewer");
+        navigateDeckTo(it.photo, false);
+      });
+      wrap.appendChild(card);
+    });
   }
 
   function initPreviewTabs() {
-    const tabs = document.querySelectorAll(".preview-tab");
-    const panes = document.querySelectorAll(".stage-pane");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-preview");
-        tabs.forEach((x) => {
-          const active = x === tab;
-          x.classList.toggle("active", active);
-          x.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        panes.forEach((p) => {
-          p.classList.toggle("active", p.getAttribute("data-pane") === target);
-        });
-      });
+    document.querySelectorAll(".preview-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchTab(tab.getAttribute("data-preview")));
     });
   }
 
@@ -1031,10 +1711,12 @@
   function init() {
     initTheme();
     bindConfigLinks();
-    renderDialThumbs();
+    initFocusDial();
+    initInteractiveViewer();
+    initGridControls();
     renderWallMock();
     initPreviewTabs();
-    setScene(currentScene);
+    showDeckPhoto(0, true);
     renderVersionMeta(activeRelease);
 
     const sel = document.getElementById("langSelect");

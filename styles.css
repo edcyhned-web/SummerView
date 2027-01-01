@@ -411,6 +411,8 @@ button, select {
   box-shadow: var(--shadow-window);
   overflow: hidden;
   color: #f4f4f5;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .app-titlebar {
@@ -579,23 +581,38 @@ button, select {
   display: block;
 }
 
-/* Authentic v5.4 Focus-Dial: center 44x44 + 12px parted gap + 20x36 narrow slats + side fades */
+/* Authentic v5.4 Focus-Dial: rigid 1:1 draggable track, center 44x44 + gapSplitP + cosine wave */
 .focus-dial-wrap {
   position: absolute;
   left: 50%;
-  bottom: 64px;
+  bottom: 62px;
   transform: translateX(-50%);
-  height: 56px;
-  padding: 0 22px;
+  width: min(460px, calc(100% - 28px));
+  height: 58px;
+  padding: 0;
   border-radius: 12px;
   background: rgba(24, 26, 31, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  display: flex;
-  align-items: center;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.44);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+}
+
+.focus-dial-wrap.dragging {
+  cursor: grabbing;
+}
+
+.focus-dial-wrap.hud-hidden,
+.app-dock.hud-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
 }
 
 .focus-dial-wrap::before,
@@ -604,61 +621,90 @@ button, select {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 30px;
+  width: 44px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 .focus-dial-wrap::before {
   left: 0;
-  background: linear-gradient(90deg, rgba(24, 26, 31, 0.96), transparent);
+  background: linear-gradient(90deg, rgba(24, 26, 31, 0.96) 10%, transparent);
 }
 
 .focus-dial-wrap::after {
   right: 0;
-  background: linear-gradient(270deg, rgba(24, 26, 31, 0.96), transparent);
+  background: linear-gradient(270deg, rgba(24, 26, 31, 0.96) 10%, transparent);
+}
+
+.dial-center-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 7px;
+  border: 1.5px solid rgba(76, 139, 245, 0.85);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.2s;
 }
 
 .dial-track {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  transition: transform 0.28s var(--ease);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .dial-thumb {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 20px;
   height: 36px;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0;
-  cursor: pointer;
+  cursor: inherit;
   overflow: hidden;
-  opacity: 0.62;
   background: #14161a;
-  flex-shrink: 0;
-  transition: width 0.22s var(--ease), height 0.22s var(--ease), margin 0.22s var(--ease), opacity 0.18s, border-color 0.18s;
+  pointer-events: auto;
+  will-change: transform, width, height, opacity;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
 }
 
-.dial-thumb:hover {
-  opacity: 0.94;
-  border-color: rgba(255, 255, 255, 0.26);
-}
-
-.dial-thumb.active {
-  width: 44px;
-  height: 44px;
-  margin: 0 12px;
-  border-radius: 6px;
-  opacity: 1;
-  border: 2px solid #4c8bf5;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-}
-
-.dial-thumb .scene-svg {
+.dial-thumb img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.dial-hover-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 126px;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: rgba(24, 26, 31, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  color: #f4f4f5;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s, transform 0.16s var(--ease);
+  z-index: 6;
+}
+
+.dial-hover-pill.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* Inverted Bottom Dock (#181A1F 92%, 10px radius, 14px bottom offset) */
@@ -681,6 +727,8 @@ button, select {
   font-size: 11.5px;
   white-space: nowrap;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+  z-index: 5;
 }
 
 .dock-btn {
@@ -691,8 +739,21 @@ button, select {
   min-width: 28px;
   padding: 0 6px;
   border-radius: 6px;
+  border: none;
+  background: transparent;
   color: #adb4c0;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.14s, color 0.14s, transform 0.14s var(--ease);
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+}
+
+.dock-btn:active {
+  transform: scale(0.92);
 }
 
 .dock-btn.active {
@@ -701,7 +762,365 @@ button, select {
 }
 
 .dock-btn.star {
+  color: #7f8794;
+}
+
+.dock-btn.star.saved {
   color: #fbbf24;
+}
+
+.dock-btn.star.pop {
+  transform: scale(1.28);
+}
+
+/* Interactive real photo stage + velvet transition + split wipe + zoom/pan */
+.photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  background: #090a0c;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.photo-frame.zoomed {
+  cursor: grab;
+}
+
+.photo-frame.zoomed:active {
+  cursor: grabbing;
+}
+
+.photo-transform-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.photo-layer-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.22s var(--ease);
+}
+
+.photo-layer-img.instant {
+  transition: none !important;
+}
+
+.photo-layer-img.live-playing {
+  animation: liveKenBurns 3.4s ease-in-out forwards;
+}
+
+@keyframes liveKenBurns {
+  0% { transform: scale(1.0); }
+  45% { transform: scale(1.055) translate(-0.8%, -0.5%); }
+  100% { transform: scale(1.0); }
+}
+
+.photo-after-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  z-index: 4;
+  display: none;
+}
+
+.wipe-divider.show {
+  display: block;
+}
+
+.wipe-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: rgba(24, 26, 31, 0.9);
+  border: 1.5px solid #f4f4f5;
+  color: #f4f4f5;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.wipe-tag {
+  position: absolute;
+  bottom: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(14, 15, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 10px;
+  color: #f4f4f5;
+  z-index: 4;
+  pointer-events: none;
+  display: none;
+}
+
+.wipe-tag.show {
+  display: block;
+}
+
+.wipe-tag.left { left: 10px; }
+.wipe-tag.right { right: 10px; }
+
+.photo-badge-live {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(24, 26, 31, 0.82);
+  backdrop-filter: blur(8px);
+  color: #f4f4f5;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.photo-badge-live:hover {
+  background: rgba(32, 35, 42, 0.94);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.photo-badge-live::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fbbf24;
+}
+
+.photo-badge-live.raw-badge::before {
+  background: #4c8bf5;
+}
+
+/* Darkroom Interactive Slider Bar right under the app window */
+.demo-controls-bar {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.demo-slider-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.demo-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.demo-slider-val {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-reset-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--accent);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.demo-reset-btn:hover {
+  text-decoration: underline;
+}
+
+/* Custom Darkroom Range Slider */
+.dr-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.dr-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.14s var(--ease), background-color 0.14s;
+}
+
+.dr-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: var(--accent-hover);
+}
+
+.dr-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-card);
+  cursor: pointer;
+}
+
+.demo-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  height: 100%;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.18s var(--ease), background-color 0.18s;
+}
+
+.toggle-switch.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle-switch.on::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.grid-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #f4f4f5;
+  font-size: 12px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.grid-search-input::placeholder {
+  color: #828b99;
+}
+
+.grid-density-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #adb4c0;
+  flex-shrink: 0;
+}
+
+.grid-density-wrap .dr-slider {
+  width: 84px;
+}
+
+.wall-tile {
+  cursor: pointer;
+  transition: border-color 0.14s, transform 0.14s var(--ease);
+}
+
+.wall-tile:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.wall-tile-img img,
+.album-cover img,
+.info-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-card {
+  cursor: pointer;
+  transition: border-color 0.16s, transform 0.16s var(--ease);
+}
+
+.album-card:hover {
+  border-color: #4c8bf5;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .demo-controls-bar {
+    grid-template-columns: 1fr;
+  }
 }
 
 .dock-sep {
@@ -744,14 +1163,17 @@ button, select {
 .grid-wall {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  align-content: start;
   gap: 10px;
   flex: 1;
   min-height: 0;
+  overflow-y: auto;
 }
 
 .wall-tile {
   display: flex;
   flex-direction: column;
+  aspect-ratio: 4 / 3;
   border-radius: 6px;
   overflow: hidden;
   background: #14161a;
