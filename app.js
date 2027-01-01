@@ -26,6 +26,8 @@
       menuView: "檢視",
       menuColor: "色彩",
       menuTools: "工具",
+      menuWindow: "視窗",
+      menuHelp: "說明",
       toggleThemeAria: "切換深淺色主題",
       dockGrid: "照片牆",
       mockSearchHint: "搜尋檔名、相機、鏡頭或日期…",
@@ -53,16 +55,14 @@
       wipeOrig: "原圖",
       wipeGraded: "調色",
       gridDensityLabel: "密度",
-      ctrlExposure: "曝光微調 ([ / ])",
-      ctrlWipe: "原圖 / 調色對比拉條",
-      ctrlAutoHide: "閒置自動隱藏底部工具列",
-      ctrlReset: "重設",
-      ctrlOff: "關閉",
-      liveHintToast: "正在播放實況動態預覽…",
-      favAddedToast: "已加入收藏 ★",
-      favRemovedToast: "已取消收藏",
+      hintDial: "拖曳或滾輪滑動底部縮圖滾輪（慣性＋磁吸＋回彈）",
+      hintEv: "曝光微調 (±0.5 EV)",
+      hintZoom: "雙擊或點 1:1 放大拖曳",
+      hintLive: "點 LIVE 播實況動態",
+      copiedToast: "已複製目前示範圖片名稱",
+      moreToast: "在正式版中可開啟命令面板 (Ctrl+K) 搜尋全部功能",
+      delToast: "網頁示範模式不刪除示範照片",
       searchPlaceholder: "搜尋檔名、相機、鏡頭或格式…",
-      previewCaption: "試試看：直接按住底部縮圖條左右甩動滑行（含磁吸與回彈）、雙擊照片放大拖曳、點 LIVE 播動態，或拉動上方暗房拉條",
       featTitle: "平常看照片，就該這麼順手",
       featSub: "不用學複雜設定，也不用擔心軟體拖慢電腦。你需要的小方便都放好了。",
       f1Title: "打開就看，不用等",
@@ -174,6 +174,8 @@
       menuView: "查看",
       menuColor: "色彩",
       menuTools: "工具",
+      menuWindow: "窗口",
+      menuHelp: "帮助",
       toggleThemeAria: "切换深浅色主题",
       dockGrid: "照片墙",
       mockSearchHint: "搜索文件名、相机、镜头或日期…",
@@ -201,16 +203,14 @@
       wipeOrig: "原图",
       wipeGraded: "调色",
       gridDensityLabel: "密度",
-      ctrlExposure: "曝光微调 ([ / ])",
-      ctrlWipe: "原图 / 调色对比拉条",
-      ctrlAutoHide: "闲置自动隐藏底部工具栏",
-      ctrlReset: "重置",
-      ctrlOff: "关闭",
-      liveHintToast: "正在播放实况动态预览…",
-      favAddedToast: "已加入收藏 ★",
-      favRemovedToast: "已取消收藏",
+      hintDial: "拖拽或滚轮滑动底部缩略图滚轮（惯性＋磁吸＋回弹）",
+      hintEv: "曝光微调 (±0.5 EV)",
+      hintZoom: "双击或点 1:1 放大拖拽",
+      hintLive: "点 LIVE 播实况动态",
+      copiedToast: "已复制当前示范图片名称",
+      moreToast: "在正式版中可打开命令面板 (Ctrl+K) 搜索全部功能",
+      delToast: "网页示范模式不删除示范照片",
       searchPlaceholder: "搜索文件名、相机、镜头或格式…",
-      previewCaption: "试试看：直接按住底部缩略图条左右甩动滑行（含磁吸与回弹）、双击照片放大拖动、点 LIVE 播动态，或拖动上方暗房拉条",
       featTitle: "平时看照片，就该这么顺手",
       featSub: "不用学复杂设置，也不用担心软件拖慢电脑。你需要的小方便都放好了。",
       f1Title: "打开就看，不用等",
@@ -322,6 +322,8 @@
       menuView: "View",
       menuColor: "Color",
       menuTools: "Tools",
+      menuWindow: "Window",
+      menuHelp: "Help",
       toggleThemeAria: "Toggle light or dark theme",
       dockGrid: "Wall",
       mockSearchHint: "Search filename, camera, lens, or date…",
@@ -349,16 +351,14 @@
       wipeOrig: "Original",
       wipeGraded: "Graded",
       gridDensityLabel: "Density",
-      ctrlExposure: "Exposure ([ / ])",
-      ctrlWipe: "Before / After Wipe",
-      ctrlAutoHide: "Auto-hide HUD when idle",
-      ctrlReset: "Reset",
-      ctrlOff: "Off",
-      liveHintToast: "Playing Live Photo preview…",
-      favAddedToast: "Added to Favorites ★",
-      favRemovedToast: "Removed from Favorites",
+      hintDial: "Drag or scroll the bottom Focus-Dial (inertia, snap & bounce)",
+      hintEv: "Exposure (±0.5 EV)",
+      hintZoom: "Double-click or 1:1 to zoom & pan",
+      hintLive: "Click LIVE to preview motion",
+      copiedToast: "Copied demo photo name",
+      moreToast: "Press Ctrl+K in the desktop app to search all commands",
+      delToast: "Demo photos cannot be deleted on the web preview",
       searchPlaceholder: "Search filename, camera, lens, or format…",
-      previewCaption: "Try it: fling the bottom Focus-Dial with inertia & snap, double-click to zoom & pan, click LIVE, or drag the sliders above",
       featTitle: "Everything feels effortless",
       featSub: "No complicated setup and nothing slowing your PC down—just the conveniences you actually use.",
       f1Title: "Opens immediately, no waiting",
@@ -470,6 +470,8 @@
       menuView: "表示",
       menuColor: "カラー",
       menuTools: "ツール",
+      menuWindow: "ウィンドウ",
+      menuHelp: "ヘルプ",
       toggleThemeAria: "ライト／ダークテーマを切り替え",
       dockGrid: "一覧",
       mockSearchHint: "ファイル名・カメラ・レンズ・日付で検索…",
@@ -497,16 +499,14 @@
       wipeOrig: "元画像",
       wipeGraded: "調整後",
       gridDensityLabel: "密度",
-      ctrlExposure: "露出補正 ([ / ])",
-      ctrlWipe: "比較スライダー",
-      ctrlAutoHide: "放置で下部バーを自動非表示",
-      ctrlReset: "リセット",
-      ctrlOff: "オフ",
-      liveHintToast: "ライブ写真を再生中…",
-      favAddedToast: "お気に入りに追加しました ★",
-      favRemovedToast: "お気に入りを解除しました",
+      hintDial: "下部ダイヤルをドラッグ／スクロール（慣性・吸着・バウンス）",
+      hintEv: "露出微調整 (±0.5 EV)",
+      hintZoom: "ダブルクリックまたは 1:1 で拡大",
+      hintLive: "LIVE を押して動きを再生",
+      copiedToast: "デモ写真名をコピーしました",
+      moreToast: "デスクトップ版では Ctrl+K で全機能を検索できます",
+      delToast: "Web デモでは写真は削除されません",
       searchPlaceholder: "ファイル名・カメラ・レンズ・形式で検索…",
-      previewCaption: "お試し：下のダイヤルをドラッグして慣性スクロール＆吸着、ダブルクリックで拡大、LIVE 再生、上のスライダー操作を体験できます",
       featTitle: "毎日の写真閲覧が、こんなに気軽に",
       featSub: "難しい設定はいりません。パソコンを重くせず、必要な便利さだけをまとめました。",
       f1Title: "待たずにすぐ開く",
@@ -771,14 +771,13 @@
   let currentDeckIdx = 0;
   let activeLayerIsA = true;
   let exposureEv = 0;
-  let wipePct = 0;
   let rotationDeg = 0;
   let rotSpring = new Spring(0);
   let zoomTarget = 1.0;
   let zoomSpring = new Spring(1.0);
   let panX = 0;
   let panY = 0;
-  let autoHideEnabled = false;
+  let autoHideEnabled = true; // matches commit 4633a76 real auto-hide on idle
   let idleTimer = null;
 
   // Focus-Dial runtime state
@@ -874,7 +873,6 @@
       if (key) el.textContent = t(key);
     });
 
-    updateWipeUi();
     renderAlbumMockCards();
     renderVersionMeta(activeRelease);
     renderMirrors();
@@ -891,14 +889,11 @@
   function applyImageFilters() {
     const imgA = document.getElementById("mockMainImgA");
     const imgB = document.getElementById("mockMainImgB");
-    const afterImg = document.getElementById("mockAfterImg");
     const infoImg = document.getElementById("mockInfoImg");
     const baseF = exposureFilterCss(false);
-    const gradeF = exposureFilterCss(true);
     if (imgA) imgA.style.filter = baseF;
     if (imgB) imgB.style.filter = baseF;
     if (infoImg) infoImg.style.filter = baseF;
-    if (afterImg) afterImg.style.filter = gradeF;
   }
 
   function updatePhotoTransform() {
@@ -910,32 +905,27 @@
     const r = rotSpring.x;
     layer.style.transform = `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${z.toFixed(3)}) rotate(${r.toFixed(2)}deg)`;
     if (frame) frame.classList.toggle("zoomed", z > 1.03);
-    if (zBtn) zBtn.textContent = z <= 1.03 ? "Fit" : `${z.toFixed(1)}×`;
+    if (zBtn) zBtn.classList.toggle("active", z > 1.03);
   }
 
-  function updateWipeUi() {
-    const clip = document.getElementById("photoAfterClip");
-    const div = document.getElementById("wipeDivider");
-    const tL = document.getElementById("wipeTagLeft");
-    const tR = document.getElementById("wipeTagRight");
-    const val = document.getElementById("wipeVal");
-    const active = wipePct > 0;
-
-    if (val) val.textContent = active ? `${wipePct}%` : t("ctrlOff");
-    if (!clip || !div) return;
-    if (!active) {
-      clip.style.display = "none";
-      div.classList.remove("show");
-      if (tL) tL.classList.remove("show");
-      if (tR) tR.classList.remove("show");
-    } else {
-      clip.style.display = "block";
-      clip.style.clipPath = `inset(0 0 0 ${wipePct}%)`;
-      div.style.left = `${wipePct}%`;
-      div.classList.add("show");
-      if (tL) tL.classList.add("show");
-      if (tR) tR.classList.add("show");
+  let evPillTimer = null;
+  function stepExposureEv(delta, reset = false) {
+    exposureEv = reset ? 0 : clamp(exposureEv + delta, -8.0, 8.0);
+    applyImageFilters();
+    const pill = document.getElementById("evHudPill");
+    if (pill) {
+      pill.textContent = reset
+        ? "Exposure reset: 0.0 EV"
+        : `Exposure: ${exposureEv > 0 ? "+" : ""}${exposureEv.toFixed(1)} EV`;
+      pill.classList.add("show");
+      clearTimeout(evPillTimer);
+      evPillTimer = setTimeout(() => pill.classList.remove("show"), 1400);
     }
+  }
+
+  function smoothstep01(t) {
+    const c = clamp(t, 0, 1);
+    return c * c * (3 - 2 * c);
   }
 
   function showDeckPhoto(idx, instant = false) {
@@ -976,7 +966,6 @@
         activeLayerIsA = !activeLayerIsA;
       }
     }
-    if (afterImg) afterImg.src = item.src;
     if (infoImg) infoImg.src = item.src;
 
     if (fn) fn.textContent = `— ${item.file}`;
@@ -1013,39 +1002,52 @@
     const pos = dial.scroll.x;
     const gapSplit = clamp(dial.gapSplitP.x, 0, 1);
     const hoverWave = clamp(dial.hoverWaveP.x, 0, 1);
-    const sideExtra = (DIAL_CENTER_W * 0.5 + DIAL_SIDE_GAP - DIAL_STEP) * gapSplit;
+    // Exact math from d3d_renderer_overlay.cpp:1515-1599
+    const sideOffset = DIAL_CENTER_W * 0.5 + DIAL_SIDE_GAP + DIAL_NARROW_W * 0.5; // 44px
+    const extraGap = (sideOffset - DIAL_STEP) * gapSplit; // 21px * gapSplitP
+
+    // Move continuous lens focus-ring tick marks along bottom edge of capsule
+    const ticks = document.getElementById("dialTicks");
+    if (ticks) {
+      const shiftRaw = -pos * DIAL_STEP + dial.rubberDip;
+      const majorPos = ((shiftRaw % DIAL_STEP) + DIAL_STEP) % DIAL_STEP;
+      const minorStep = DIAL_STEP * 0.5;
+      const minorPos = ((shiftRaw % minorStep) + minorStep) % minorStep;
+      ticks.style.backgroundPosition = `${majorPos.toFixed(1)}px calc(100% - 3px), ${minorPos.toFixed(1)}px calc(100% - 3px)`;
+    }
 
     for (let i = 0; i < dial.thumbs.length; i++) {
       const btn = dial.thumbs[i];
       const d = i - pos;
       const absD = Math.abs(d);
+      const signD = d >= 0 ? 1 : -1;
+      const tx = d * DIAL_STEP + signD * smoothstep01(absD) * extraGap + dial.rubberDip;
 
-      // C1 continuous center focus expansion (20x36 -> 44x44)
-      const cNorm = Math.min(1, absD / 1.0);
-      const centerT = absD < 1.0 ? 0.5 * (1 + Math.cos(Math.PI * cNorm)) : 0;
+      // Raised-cosine center wave (single peak over 2.2 slots)
+      const cNorm = clamp(absD / 2.2, 0, 1);
+      const centerWave = absD < 2.2 ? 0.5 * (1 + Math.cos(Math.PI * cNorm)) : 0;
 
-      // Cosine wave hover swell near pointer
-      let cursorWave = 0;
-      if (hoverWave > 0.005) {
-        const mNorm = Math.abs(i - dial.hoverPosF) / 2.6;
-        if (mNorm < 1) {
-          cursorWave = 0.5 * (1 + Math.cos(Math.PI * mNorm)) * hoverWave;
-        }
-      }
+      // Cursor hover wave strictly attenuated near center so there is never a double hump
+      const mDistNorm = Math.abs(i - dial.hoverPosF) / 3.8;
+      const rawCursorWave = hoverWave > 0.005 && mDistNorm < 1
+        ? 0.5 * (1 + Math.cos(Math.PI * mDistNorm)) * hoverWave
+        : 0;
+      const cursorWave = rawCursorWave * (1 - centerWave * 0.85);
+      const isCenter = absD < 0.45;
 
-      const w = DIAL_NARROW_W + (DIAL_CENTER_W - DIAL_NARROW_W) * centerT + cursorWave * 4.5;
-      const h = DIAL_NARROW_H + (DIAL_CENTER_H - DIAL_NARROW_H) * centerT + cursorWave * 5.0;
-      const partSign = d > 0 ? Math.min(1, d) : (d < 0 ? Math.max(-1, d) : 0);
-      const tx = d * DIAL_STEP + partSign * sideExtra + dial.rubberDip;
-      const liftY = -cursorWave * 4.0;
-      const op = clamp(0.45 + 0.55 * centerT + 0.25 * cursorWave - Math.max(0, absD - 6) * 0.14, 0.08, 1);
+      const w = DIAL_NARROW_W + (DIAL_CENTER_W - DIAL_NARROW_W) * centerWave + 7.0 * cursorWave;
+      const h = DIAL_NARROW_H + (DIAL_CENTER_H - DIAL_NARROW_H) * centerWave + 5.0 * cursorWave;
+      const liftY = -3.0 * cursorWave;
+      const op = clamp(0.46 + 0.54 * centerWave + 0.25 * cursorWave - Math.max(0, absD - 6) * 0.14, 0.08, 1);
 
       btn.style.width = `${w.toFixed(1)}px`;
       btn.style.height = `${h.toFixed(1)}px`;
       btn.style.opacity = op.toFixed(2);
-      btn.style.borderColor = centerT > 0.55 ? "rgba(76, 139, 245, 0.85)" : "rgba(255, 255, 255, 0.09)";
+      btn.style.borderRadius = isCenter ? "6px" : "4px";
+      btn.style.borderWidth = isCenter ? "1.8px" : "1px";
+      btn.style.borderColor = isCenter ? "#4c8bf5" : "rgba(255, 255, 255, 0.09)";
       btn.style.transform = `translate(-50%, -50%) translate(${tx.toFixed(1)}px, ${liftY.toFixed(1)}px)`;
-      btn.style.zIndex = String(Math.round(10 + centerT * 10 + cursorWave * 5));
+      btn.style.zIndex = String(Math.round(10 + centerWave * 12 + cursorWave * 6));
     }
   }
 
@@ -1307,7 +1309,7 @@
           if (dockEl) dockEl.classList.add("hud-hidden");
           updateHoverPill(-1);
         }
-      }, 1500);
+      }, 4500);
     }
   }
 
@@ -1395,6 +1397,13 @@
       ensureAnimLoop();
     });
     bind("dockGridBtn", () => switchTab("grid"));
+    bind("dockFsBtn", () => switchTab("info"));
+    bind("dockDelBtn", () => showToast(t("delToast")));
+    bind("dockMoreBtn", () => showToast(t("moreToast")));
+    bind("dockCopyBtn", async () => {
+      try { await navigator.clipboard.writeText(DECK[currentDeckIdx].file); } catch (_) {}
+      showToast(t("copiedToast"));
+    });
     bind("dockInfoBtn", () => switchTab("info"));
     bind("dockStarBtn", () => {
       const pIdx = DECK[currentDeckIdx].photoIndex;
@@ -1407,43 +1416,17 @@
         btn.classList.add("pop");
         setTimeout(() => btn.classList.remove("pop"), 220);
       }
-      showToast(PHOTOS[pIdx].fav ? t("favAddedToast") : t("favRemovedToast"));
+      showToast(PHOTOS[pIdx].fav ? "★ " + DECK[currentDeckIdx].file : DECK[currentDeckIdx].file);
     });
 
-    // Darkroom Sliders Bar
-    const expSlider = document.getElementById("exposureSlider");
-    const expVal = document.getElementById("exposureVal");
-    const updateExp = (v) => {
-      exposureEv = parseFloat(v) || 0;
-      if (expSlider) expSlider.value = String(exposureEv);
-      if (expVal) expVal.textContent = `${exposureEv > 0 ? "+" : ""}${exposureEv.toFixed(1)} EV`;
-      applyImageFilters();
-    };
-    if (expSlider) expSlider.addEventListener("input", (e) => updateExp(e.target.value));
-    bind("exposureReset", () => updateExp(0));
-
-    const wipeSlider = document.getElementById("wipeSlider");
-    if (wipeSlider) {
-      wipeSlider.addEventListener("input", (e) => {
-        wipePct = parseInt(e.target.value, 10) || 0;
-        updateWipeUi();
-      });
-    }
-    bind("wipeReset", () => {
-      wipePct = 0;
-      if (wipeSlider) wipeSlider.value = "0";
-      updateWipeUi();
+    // Real keyboard exposure controls from src/main.cpp:3584-3602 ([ / ] ±0.5 EV, \ reset)
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (e.key === "[") stepExposureEv(-0.5, false);
+      else if (e.key === "]") stepExposureEv(0.5, false);
+      else if (e.key === "\\") stepExposureEv(0, true);
     });
-
-    const autoBtn = document.getElementById("autoHideToggle");
-    if (autoBtn) {
-      autoBtn.addEventListener("click", () => {
-        autoHideEnabled = !autoHideEnabled;
-        autoBtn.classList.toggle("on", autoHideEnabled);
-        autoBtn.setAttribute("aria-checked", autoHideEnabled ? "true" : "false");
-        wakeHud();
-      });
-    }
   }
 
   function switchTab(target) {
@@ -1461,17 +1444,15 @@
     }
   }
 
+  let gridCols = 5;
+
   function renderWallMock() {
     const grid = document.getElementById("mockWallGrid");
     const search = (document.getElementById("gridSearchInput")?.value || "").trim().toLowerCase();
-    const density = parseInt(document.getElementById("gridDensitySlider")?.value || "4", 10);
     if (!grid) return;
 
-    grid.style.gridTemplateColumns = `repeat(${density}, 1fr)`;
-    const dVal = document.getElementById("gridDensityVal");
-    if (dVal) dVal.textContent = String(density);
-
-    const list = PHOTOS.concat(PHOTOS.slice(0, 2)).filter((p) => {
+    grid.style.gridTemplateColumns = `repeat(${gridCols}, 1fr)`;
+    const list = PHOTOS.concat(PHOTOS.slice(0, 4)).filter((p) => {
       if (!search) return true;
       return `${p.file} ${p.tag} ${p.camera}`.toLowerCase().includes(search);
     });
@@ -1498,9 +1479,14 @@
 
   function initGridControls() {
     const inp = document.getElementById("gridSearchInput");
-    const sld = document.getElementById("gridDensitySlider");
     if (inp) inp.addEventListener("input", renderWallMock);
-    if (sld) sld.addEventListener("input", renderWallMock);
+    document.querySelectorAll(".density-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        gridCols = parseInt(chip.getAttribute("data-cols") || "5", 10);
+        document.querySelectorAll(".density-chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderWallMock();
+      });
+    });
   }
 
   function renderAlbumMockCards() {

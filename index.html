@@ -112,6 +112,8 @@
                   <span data-i18n="menuView">檢視</span>
                   <span data-i18n="menuColor">色彩</span>
                   <span data-i18n="menuTools">工具</span>
+                  <span data-i18n="menuWindow">視窗</span>
+                  <span data-i18n="menuHelp">說明</span>
                 </div>
                 <span id="mockFilename" class="app-titlebar-file">— Sunset_Harbor.heic</span>
               </div>
@@ -122,20 +124,15 @@
             </div>
 
             <div id="appStage" class="app-stage">
-              <!-- Pane 1: Real photos + v5.4 SpringState Focus-Dial + Dock + Exposure/Wipe/Zoom -->
+              <!-- Pane 1: Authentic SummerView Viewer + v5.4 Focus-Dial + real 13-button Dock -->
               <div class="stage-pane active" data-pane="viewer">
                 <div class="viewer-canvas">
                   <div id="mockPhotoFrame" class="photo-frame">
                     <div id="photoTransformLayer" class="photo-transform-layer">
                       <img id="mockMainImgA" class="photo-layer-img" src="assets/samples/harbor.jpg" alt="Sunset Harbor">
                       <img id="mockMainImgB" class="photo-layer-img" src="assets/samples/harbor.jpg" alt="" style="opacity:0;">
-                      <div id="photoAfterClip" class="photo-after-clip" style="display:none;">
-                        <img id="mockAfterImg" class="photo-layer-img instant" src="assets/samples/harbor.jpg" alt="">
-                      </div>
                     </div>
-                    <div id="wipeDivider" class="wipe-divider"><span class="wipe-knob">↔</span></div>
-                    <span id="wipeTagLeft" class="wipe-tag left" data-i18n="wipeOrig">原圖</span>
-                    <span id="wipeTagRight" class="wipe-tag right" data-i18n="wipeGraded">調色</span>
+                    <span id="evHudPill" class="ev-hud-pill" aria-hidden="true">Exposure: 0.0 EV</span>
                     <button id="mockLiveBadge" class="photo-badge-live" type="button" title="點擊播放動態效果">LIVE</button>
                     <span id="mockExifPill" class="photo-exif-pill">1/250s · f/1.8 · ISO 64</span>
                   </div>
@@ -144,37 +141,45 @@
                 <div id="dialHoverPill" class="dial-hover-pill" aria-hidden="true">Sunset_Harbor.heic · 1/12</div>
 
                 <div id="focusDialWrap" class="focus-dial-wrap" role="slider" aria-label="Focus-Dial 縮圖滾輪" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" tabindex="0">
-                  <div class="dial-center-reticle" aria-hidden="true"></div>
+                  <div id="dialTicks" class="dial-ticks" aria-hidden="true"></div>
                   <div id="mockDialTrack" class="dial-track"></div>
                 </div>
 
+                <!-- Real 13-button toolbar order from d3d_renderer_overlay.cpp:2690-2702 -->
                 <div id="appDock" class="app-dock">
-                  <button id="dockPrev" class="dock-btn" type="button" aria-label="上一張"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-                  <button id="dockNext" class="dock-btn" type="button" aria-label="下一張"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                  <button id="dockPrev" class="dock-btn" type="button" aria-label="上一張" title="上一張"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                  <button id="dockNext" class="dock-btn" type="button" aria-label="下一張" title="下一張"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
                   <span class="dock-sep"></span>
-                  <button id="dockZoomOut" class="dock-btn dock-hide-sm" type="button" aria-label="縮小"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
-                  <button id="dockZoomToggle" class="dock-btn active" type="button" style="font-size:11px;font-weight:600;">Fit</button>
-                  <button id="dockZoomIn" class="dock-btn dock-hide-sm" type="button" aria-label="放大"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                  <button id="dockZoomOut" class="dock-btn dock-hide-sm" type="button" aria-label="縮小" title="縮小"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                  <button id="dockZoomToggle" class="dock-btn" type="button" style="font-size:11px;font-weight:600;" title="1:1 實際大小 / 置中適應視窗">1:1</button>
+                  <button id="dockZoomIn" class="dock-btn dock-hide-sm" type="button" aria-label="放大" title="放大"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
                   <span class="dock-sep"></span>
-                  <button id="dockRotate" class="dock-btn dock-hide-sm" type="button" aria-label="旋轉 90°"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></button>
-                  <button id="dockGridBtn" class="dock-btn" type="button" aria-label="照片牆"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg></button>
-                  <button id="dockInfoBtn" class="dock-btn" type="button" aria-label="拍攝資訊"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button>
-                  <button id="dockStarBtn" class="dock-btn star saved" type="button" aria-label="收藏"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+                  <button id="dockRotate" class="dock-btn dock-hide-sm" type="button" aria-label="旋轉 90°" title="旋轉 90°"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></button>
+                  <button id="dockGridBtn" class="dock-btn" type="button" aria-label="照片牆" title="照片牆 (Shift+G)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg></button>
+                  <button id="dockFsBtn" class="dock-btn dock-hide-sm" type="button" aria-label="全螢幕" title="全螢幕 (F11)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button>
+                  <button id="dockDelBtn" class="dock-btn dock-hide-sm" type="button" aria-label="刪除" title="刪除 (Delete)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path></svg></button>
+                  <button id="dockMoreBtn" class="dock-btn dock-hide-sm" type="button" aria-label="更多" title="更多"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+                  <span class="dock-sep dock-hide-sm"></span>
+                  <button id="dockCopyBtn" class="dock-btn dock-hide-sm" type="button" aria-label="複製圖片" title="複製 (Ctrl+C)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  <span class="dock-sep"></span>
+                  <button id="dockInfoBtn" class="dock-btn" type="button" aria-label="拍攝資訊" title="拍攝資訊 (I)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></button>
+                  <button id="dockStarBtn" class="dock-btn star saved" type="button" aria-label="收藏" title="收藏"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
                 </div>
               </div>
 
-              <!-- Pane 2: Photo Wall (searchable + live density slider) -->
+              <!-- Pane 2: Photo Wall (real Ctrl+F search + real 5-detent density {2,3,5,8,12}) -->
               <div class="stage-pane" data-pane="grid">
                 <div class="grid-pane">
                   <div class="grid-topbar">
                     <div class="grid-search">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                      <input id="gridSearchInput" class="grid-search-input" type="text" placeholder="搜尋檔名、相機、鏡頭或格式…">
+                      <input id="gridSearchInput" class="grid-search-input" type="text" placeholder="搜尋檔名、相機、鏡頭或日期…">
                     </div>
-                    <div class="grid-density-wrap">
-                      <span data-i18n="gridDensityLabel">密度</span>
-                      <input id="gridDensitySlider" class="dr-slider" type="range" min="2" max="5" step="1" value="4" aria-label="縮圖密度">
-                      <span id="gridDensityVal" style="font-variant-numeric:tabular-nums;">4</span>
+                    <div class="density-detents" role="group" aria-label="欄數">
+                      <button class="density-chip" type="button" data-cols="2">2</button>
+                      <button class="density-chip" type="button" data-cols="3">3</button>
+                      <button class="density-chip active" type="button" data-cols="5">5</button>
+                      <button class="density-chip" type="button" data-cols="8">8</button>
                     </div>
                   </div>
                   <div id="mockWallGrid" class="grid-wall"></div>
@@ -251,41 +256,12 @@
             </div>
           </div>
 
-          <!-- Interactive Darkroom Sliders Bar -->
-          <div class="demo-controls-bar">
-            <div class="demo-slider-card">
-              <div class="demo-slider-head">
-                <span data-i18n="ctrlExposure">曝光微調 ([ / ])</span>
-                <span>
-                  <span id="exposureVal" class="demo-slider-val">0.0 EV</span>
-                  · <button id="exposureReset" class="demo-reset-btn" type="button" data-i18n="ctrlReset">重設</button>
-                </span>
-              </div>
-              <input id="exposureSlider" class="dr-slider" type="range" min="-1.5" max="1.5" step="0.1" value="0" aria-label="曝光微調">
-            </div>
-
-            <div class="demo-slider-card">
-              <div class="demo-slider-head">
-                <span data-i18n="ctrlWipe">原圖 / 調色對比拉條</span>
-                <span>
-                  <span id="wipeVal" class="demo-slider-val" data-i18n="ctrlOff">關閉</span>
-                  · <button id="wipeReset" class="demo-reset-btn" type="button" data-i18n="ctrlReset">重設</button>
-                </span>
-              </div>
-              <input id="wipeSlider" class="dr-slider" type="range" min="0" max="100" step="1" value="0" aria-label="原圖調色對比拉條">
-            </div>
-
-            <div class="demo-slider-card">
-              <div class="demo-toggle-row">
-                <span data-i18n="ctrlAutoHide">閒置自動隱藏底部工具列</span>
-                <button id="autoHideToggle" class="toggle-switch" type="button" role="switch" aria-checked="false" aria-label="自動隱藏工具列"></button>
-              </div>
-            </div>
+          <div class="preview-real-hints">
+            <span data-i18n="hintDial">拖曳或滾輪滑動底部縮圖滾輪（慣性＋磁吸＋回彈）</span>
+            <span><kbd>[</kbd><kbd>]</kbd><kbd>\</kbd> <em style="font-style:normal;" data-i18n="hintEv">曝光微調 (±0.5 EV)</em></span>
+            <span><kbd>1:1</kbd> <em style="font-style:normal;" data-i18n="hintZoom">雙擊或點 1:1 放大拖曳</em></span>
+            <span data-i18n="hintLive">點 LIVE 播實況動態</span>
           </div>
-
-          <p class="preview-caption" data-i18n="previewCaption">
-            試試看：直接按住底部縮圖條左右甩動滑行（含磁吸與回彈）、雙擊照片放大拖曳、點 LIVE 播動態，或拉動上方暗房拉條
-          </p>
         </div>
       </div>
     </section>
