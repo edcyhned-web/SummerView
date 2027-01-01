@@ -22,6 +22,11 @@
       tabGrid: "照片牆搜尋",
       tabAlbums: "虛擬相簿整理",
       tabInfo: "拍攝資訊與工具",
+      menuFile: "檔案",
+      menuView: "檢視",
+      menuColor: "色彩",
+      menuTools: "工具",
+      toggleThemeAria: "切換深淺色主題",
       dockGrid: "照片牆",
       mockSearchHint: "搜尋檔名、相機、鏡頭或日期…",
       mockSortPill: "依拍攝日期",
@@ -84,6 +89,7 @@
       fgLiveDesc: "iPhone（.livp / 配對影片）、Pixel、Samsung、OPPO / OnePlus、Xiaomi 等常見動態照片，打開會自動播放一次或點標籤重播。",
       fgRaw: "相機 RAW 原始檔",
       fgMore: "修圖檔、漫畫包與其他",
+      fgMoreDesc: "PSD / PSB、HDR / EXR、DDS、ZIP / CBZ 漫畫壓縮包、PDF 檢視，並可讀取 SD WebUI / ComfyUI 繪圖參數。",
       accFaq: "常見小問題",
       faq1Q: "下載後 Windows 提示「已保護您的電腦」怎麼辦？",
       faq1A: "因為目前屬於公開測試版，尚未購買商業程式碼簽章憑證，系統會提示未知發行者。從官方 GitHub Releases 或下方指定網盤下載並核對 SHA-256 後，點選「其他資訊 → 仍要執行」即可。",
@@ -151,6 +157,11 @@
       tabGrid: "照片墙搜索",
       tabAlbums: "虚拟相册整理",
       tabInfo: "拍摄信息与工具",
+      menuFile: "文件",
+      menuView: "查看",
+      menuColor: "色彩",
+      menuTools: "工具",
+      toggleThemeAria: "切换深浅色主题",
       dockGrid: "照片墙",
       mockSearchHint: "搜索文件名、相机、镜头或日期…",
       mockSortPill: "按拍摄日期",
@@ -213,6 +224,7 @@
       fgLiveDesc: "iPhone（.livp / 配对视频）、Pixel、Samsung、OPPO / OnePlus、Xiaomi 等常见动态照片，打开会自动播放一次或点标签重播。",
       fgRaw: "相机 RAW 原始文件",
       fgMore: "修图文件、漫画包与其他",
+      fgMoreDesc: "PSD / PSB、HDR / EXR、DDS、ZIP / CBZ 漫画压缩包、PDF 查看，并可读取 SD WebUI / ComfyUI 绘图参数。",
       accFaq: "常见小问题",
       faq1Q: "下载后 Windows 提示“已保护你的电脑”怎么办？",
       faq1A: "因为目前属于公开测试版，尚未购买商业代码签名证书，系统会提示未知发布者。从官方 GitHub Releases 或下方指定网盘下载并核对 SHA-256 后，点击“更多信息 → 仍要运行”即可。",
@@ -280,6 +292,11 @@
       tabGrid: "Photo Wall Search",
       tabAlbums: "Virtual Albums",
       tabInfo: "Photo Info & Tools",
+      menuFile: "File",
+      menuView: "View",
+      menuColor: "Color",
+      menuTools: "Tools",
+      toggleThemeAria: "Toggle light or dark theme",
       dockGrid: "Wall",
       mockSearchHint: "Search filename, camera, lens, or date…",
       mockSortPill: "Date Taken",
@@ -342,6 +359,7 @@
       fgLiveDesc: "iPhone (.livp / paired video), Pixel, Samsung, OPPO / OnePlus, and Xiaomi motion photos—play automatically once or tap the badge to replay.",
       fgRaw: "Camera RAW",
       fgMore: "Editing, Archives & More",
+      fgMoreDesc: "PSD / PSB, HDR / EXR, DDS, ZIP / CBZ comic archives, PDF viewing, and SD WebUI / ComfyUI prompt metadata.",
       accFaq: "Common questions",
       faq1Q: "Why does Windows show 'Windows protected your PC'?",
       faq1A: "As a public beta without a commercial code-signing certificate yet, SmartScreen may warn about an unknown publisher. Download only from official GitHub Releases or listed mirrors, verify SHA-256 if desired, then click More info → Run anyway.",
@@ -409,6 +427,11 @@
       tabGrid: "写真一覧検索",
       tabAlbums: "仮想アルバム整理",
       tabInfo: "撮影情報とツール",
+      menuFile: "ファイル",
+      menuView: "表示",
+      menuColor: "カラー",
+      menuTools: "ツール",
+      toggleThemeAria: "ライト／ダークテーマを切り替え",
       dockGrid: "一覧",
       mockSearchHint: "ファイル名・カメラ・レンズ・日付で検索…",
       mockSortPill: "撮影日順",
@@ -471,6 +494,7 @@
       fgLiveDesc: "iPhone (.livp / ペア動画)、Pixel、Samsung、OPPO / OnePlus、Xiaomi などの動き付き写真に対応。",
       fgRaw: "カメラ RAW",
       fgMore: "編集形式・書庫など",
+      fgMoreDesc: "PSD / PSB、HDR / EXR、DDS、ZIP / CBZ コミック圧縮、PDF 閲覧、SD WebUI / ComfyUI 生成情報表示に対応。",
       accFaq: "よくある質問",
       faq1Q: "Windows の保護警告が表示されたら？",
       faq1A: "公開ベータのため商用コード署名証明書が未適用です。公式 GitHub Releases または案内ミラーから取得し、SHA-256 を確認のうえ「詳細情報 → 実行」を選んでください。",
@@ -688,6 +712,12 @@
     const isPrivacy = document.querySelector(".doc-page") !== null;
     document.title = isPrivacy ? t("privPageTitle") : t("pageTitle");
 
+    const themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label", t("toggleThemeAria"));
+      themeBtn.setAttribute("title", t("toggleThemeAria"));
+    }
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key) el.textContent = t(key);
@@ -722,22 +752,46 @@
     if (live) {
       live.textContent = sc.tag;
       live.classList.toggle("hidden", !sc.live && sc.tag === "JPG");
+      live.classList.toggle("raw-badge", !sc.live && sc.tag === "RAW");
     }
 
-    document.querySelectorAll(".dial-thumb").forEach((btn) => {
-      const bIdx = Number(btn.getAttribute("data-scene"));
-      btn.classList.toggle("active", bIdx === currentScene);
+    const track = document.getElementById("mockDialTrack");
+    if (track) {
+      const centerSlot = 5;
+      const offsetPx = (centerSlot - currentDialSlot) * 23;
+      track.style.transform = `translateX(${offsetPx}px)`;
+    }
+
+    document.querySelectorAll("#mockDialTrack .dial-thumb").forEach((btn) => {
+      const bSlot = Number(btn.getAttribute("data-slot"));
+      btn.classList.toggle("active", bSlot === currentDialSlot);
     });
   }
 
+  // Authentic v5.4 Focus-Dial strip: 11 slats (5 left + center active 44x44 + 5 right)
+  const DIAL_ORDER = [3, 4, 1, 2, 3, 0, 1, 2, 3, 4, 2];
+  let currentDialSlot = 5;
+
   function renderDialThumbs() {
-    document.querySelectorAll(".dial-thumb").forEach((btn) => {
-      const idx = Number(btn.getAttribute("data-scene"));
-      const sc = SCENES[idx];
-      if (!sc) return;
+    const track = document.getElementById("mockDialTrack");
+    if (!track) return;
+    track.innerHTML = "";
+    DIAL_ORDER.forEach((sceneIdx, slotIdx) => {
+      const sc = SCENES[sceneIdx];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dial-thumb" + (slotIdx === currentDialSlot ? " active" : "");
+      btn.setAttribute("data-slot", String(slotIdx));
+      btn.setAttribute("data-scene", String(sceneIdx));
+      btn.setAttribute("aria-label", sc.file);
       btn.innerHTML = `<svg class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>`;
-      btn.addEventListener("click", () => setScene(idx));
+      btn.addEventListener("click", () => {
+        currentDialSlot = slotIdx;
+        setScene(sceneIdx);
+      });
+      track.appendChild(btn);
     });
+    currentScene = DIAL_ORDER[currentDialSlot];
   }
 
   function renderWallMock() {
@@ -749,7 +803,14 @@
         const sc = SCENES[sIdx];
         const cls = i === 1 ? "wall-tile selected" : "wall-tile";
         const tag = sc.tag && sc.tag !== "JPG" ? `<span class="tile-tag">${sc.tag}</span>` : "";
-        return `<div class="${cls}"><svg class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>${tag}</div>`;
+        const pick = (i === 0 || i === 1 || i === 5) ? `<span class="tile-pick-dot" aria-hidden="true"></span>` : "";
+        return `<div class="${cls}">
+          <div class="wall-tile-img">
+            <svg class="scene-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc.svg}</svg>
+            ${tag}${pick}
+          </div>
+          <div class="wall-tile-label">${sc.file}</div>
+        </div>`;
       })
       .join("");
   }
@@ -973,7 +1034,7 @@
     renderDialThumbs();
     renderWallMock();
     initPreviewTabs();
-    setScene(0);
+    setScene(currentScene);
     renderVersionMeta(activeRelease);
 
     const sel = document.getElementById("langSelect");

@@ -17,7 +17,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="SummerView">
-        <img src="assets/icon.png" alt="SummerView 圖示" width="28" height="28">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.2" stroke="var(--accent)" stroke-width="2.1"></circle>
+          <circle cx="12" cy="12" r="3.1" fill="var(--accent)"></circle>
+        </svg>
         <span>SummerView</span>
       </a>
 
@@ -85,30 +88,41 @@
           </div>
         </div>
 
-        <!-- Interactive Clean Preview Window -->
+        <!-- Interactive Clean Preview Window (Studio Darkroom 1:1) -->
         <div class="preview-section">
-          <div class="preview-tabs" role="tablist" aria-label="介面預覽">
-            <button class="preview-tab active" type="button" role="tab" aria-selected="true" data-preview="viewer" data-i18n="tabViewer">單圖瀏覽與滾輪</button>
-            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="grid" data-i18n="tabGrid">照片牆搜尋</button>
-            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="albums" data-i18n="tabAlbums">虛擬相簿整理</button>
-            <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="info" data-i18n="tabInfo">拍攝資訊與工具</button>
+          <div class="preview-tabs-wrap">
+            <div class="preview-tabs" role="tablist" aria-label="介面預覽">
+              <button class="preview-tab active" type="button" role="tab" aria-selected="true" data-preview="viewer" data-i18n="tabViewer">單圖瀏覽與滾輪</button>
+              <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="grid" data-i18n="tabGrid">照片牆搜尋</button>
+              <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="albums" data-i18n="tabAlbums">虛擬相簿整理</button>
+              <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview="info" data-i18n="tabInfo">拍攝資訊與工具</button>
+            </div>
           </div>
 
           <div class="app-window" aria-label="SummerView 介面示意">
             <div class="app-titlebar">
               <div class="app-titlebar-left">
-                <img src="assets/icon.png" alt="" width="15" height="15">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                  <circle cx="12" cy="12" r="8.2" stroke="#4c8bf5" stroke-width="2.3"></circle>
+                  <circle cx="12" cy="12" r="3.1" fill="#4c8bf5"></circle>
+                </svg>
                 <span class="app-titlebar-name">SummerView</span>
+                <div class="app-menubar" aria-hidden="true">
+                  <span data-i18n="menuFile">檔案</span>
+                  <span data-i18n="menuView">檢視</span>
+                  <span data-i18n="menuColor">色彩</span>
+                  <span data-i18n="menuTools">工具</span>
+                </div>
                 <span id="mockFilename" class="app-titlebar-file">— Sunset_Harbor.heic</span>
               </div>
               <div class="app-titlebar-right">
-                <span class="win-pill">Ctrl+K</span>
-                <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="win-keypill">Ctrl+K</span>
+                <span class="win-cap-btns" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
               </div>
             </div>
 
             <div class="app-stage">
-              <!-- Pane 1: Viewer + Focus-Dial -->
+              <!-- Pane 1: Viewer + authentic v5.4 Focus-Dial + Dock -->
               <div class="stage-pane active" data-pane="viewer">
                 <div class="viewer-canvas">
                   <div id="mockPhotoFrame" class="photo-frame">
@@ -118,24 +132,22 @@
                   </div>
                 </div>
 
-                <div class="focus-dial" role="group" aria-label="縮圖滾輪示意">
-                  <button class="dial-thumb active" type="button" data-scene="0" aria-label="海港日落"></button>
-                  <button class="dial-thumb" type="button" data-scene="1" aria-label="山林晨霧"></button>
-                  <button class="dial-thumb" type="button" data-scene="2" aria-label="海邊燈塔"></button>
-                  <button class="dial-thumb" type="button" data-scene="3" aria-label="雪山藍調"></button>
-                  <button class="dial-thumb" type="button" data-scene="4" aria-label="暖色街角"></button>
+                <div class="focus-dial-wrap" role="group" aria-label="Focus-Dial">
+                  <div id="mockDialTrack" class="dial-track"></div>
                 </div>
 
                 <div class="app-dock" aria-hidden="true">
-                  <span>←</span>
-                  <span>→</span>
+                  <span class="dock-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></span>
+                  <span class="dock-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
                   <span class="dock-sep"></span>
-                  <span>1:1</span>
-                  <span class="dock-hide-sm">↻</span>
-                  <span class="dock-hide-sm" data-i18n="dockGrid">照片牆</span>
+                  <span class="dock-btn dock-hide-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                  <span class="dock-btn active" style="font-size:11px;font-weight:600;">1:1</span>
+                  <span class="dock-btn dock-hide-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
                   <span class="dock-sep"></span>
-                  <span>I</span>
-                  <span>★</span>
+                  <span class="dock-btn dock-hide-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></span>
+                  <span class="dock-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg></span>
+                  <span class="dock-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>
+                  <span class="dock-btn star"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
                 </div>
               </div>
 
@@ -203,14 +215,12 @@
                     </div>
                     <div class="hist-box">
                       <div class="exif-label" data-i18n="mockHist">明暗分布</div>
-                      <div class="hist-bars" aria-hidden="true">
-                        <span style="height:18%"></span><span style="height:26%"></span><span style="height:38%"></span>
-                        <span style="height:56%"></span><span style="height:74%"></span><span style="height:88%"></span>
-                        <span style="height:79%"></span><span style="height:64%"></span><span style="height:50%"></span>
-                        <span style="height:42%"></span><span style="height:58%"></span><span style="height:71%"></span>
-                        <span style="height:48%"></span><span style="height:32%"></span><span style="height:20%"></span>
-                        <span style="height:14%"></span>
-                      </div>
+                      <svg class="hist-svg" viewBox="0 0 220 60" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0,60 L0,54 Q20,48 38,34 T78,24 T118,36 T158,28 T194,46 L220,56 L220,60 Z" fill="rgba(245,245,246,0.18)"></path>
+                        <path d="M0,60 L0,56 Q22,50 48,26 T92,16 T136,40 T178,34 L220,54 L220,60 Z" fill="rgba(255,79,79,0.42)"></path>
+                        <path d="M0,60 L0,55 Q28,44 62,22 T112,18 T156,30 T192,48 L220,57 L220,60 Z" fill="rgba(61,224,107,0.38)"></path>
+                        <path d="M0,60 L0,50 Q26,28 58,20 T106,30 T152,18 T194,42 L220,55 L220,60 Z" fill="rgba(82,148,255,0.44)"></path>
+                      </svg>
                     </div>
                     <div style="font-size: 11.5px; color: #96a0b2;" data-i18n="mockToolHint">
                       按 H 看直方圖 · 按 L 開放大鏡 · Ctrl+O 辨識圖中文字
@@ -356,7 +366,7 @@
                 </div>
                 <div class="format-group">
                   <h4 data-i18n="fgMore">修圖檔、漫畫包與其他</h4>
-                  <p>PSD / PSB、HDR / EXR、DDS、ZIP / CBZ 漫畫壓縮包、PDF 檢視，並可讀取 SD WebUI / ComfyUI 繪圖參數。</p>
+                  <p data-i18n="fgMoreDesc">PSD / PSB、HDR / EXR、DDS、ZIP / CBZ 漫畫壓縮包、PDF 檢視，並可讀取 SD WebUI / ComfyUI 繪圖參數。</p>
                 </div>
               </div>
             </div>
