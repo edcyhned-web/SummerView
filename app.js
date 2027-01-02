@@ -147,7 +147,7 @@
       priv3Item2: "獨立下載版僅在你主動點擊「檢查更新」時，才會向 GitHub Releases 發出單次查詢，不夾帶個人識別資訊。",
       priv3Item3: "未來若發佈 Microsoft Store 版本，該版本將移除外部自動更新查詢，完全交由商店管理更新。",
       priv4Title: "關於本官方網站",
-      priv4Body: "本網站不使用追蹤 Cookie 或第三方廣告分析腳本。你的語言偏好與深淺色主題僅儲存在瀏覽器的 localStorage 中。當你點擊下載按鈕時，會直接前往 GitHub Releases 或你選擇的備用網盤服務，該等外部服務將適用其各自的隱私權政策。",
+      priv4Body: "本網站不使用追蹤 Cookie 或第三方廣告分析腳本，僅啟用無 Cookie、不識別個人身分的 Cloudflare 基礎訪問統計。你的語言偏好與深淺色主題僅儲存在瀏覽器的 localStorage 中。當你點擊下載按鈕時，會直接前往 GitHub Releases 或你選擇的備用網盤服務，該等外部服務將適用其各自的隱私權政策。",
       priv5Title: "聯絡與問題回報",
       priv5Body: "若對本隱私權政策或軟體安全性有任何疑問，歡迎前往官方 GitHub Issues 回報："
     },
@@ -294,7 +294,7 @@
       priv3Item2: "独立下载版仅在你主动点击“检查更新”时，才会向 GitHub Releases 发出单次查询，不携带个人识别信息。",
       priv3Item3: "未来若发布 Microsoft Store 版本，该版本将移除外部自动更新查询，完全交由商店管理更新。",
       priv4Title: "关于本官方网站",
-      priv4Body: "本网站不使用追踪 Cookie 或第三方广告分析脚本。你的语言偏好与深浅色主题仅保存在浏览器的 localStorage 中。当你点击下载按钮时，会直接前往 GitHub Releases 或你选择的备用网盘服务，这些外部服务适用其各自的隐私政策。",
+      priv4Body: "本网站不使用追踪 Cookie 或第三方广告分析脚本，仅启用无 Cookie、不识别个人身份的 Cloudflare 基础访问统计。你的语言偏好与深浅色主题仅保存在浏览器的 localStorage 中。当你点击下载按钮时，会直接前往 GitHub Releases 或你选择的备用网盘服务，这些外部服务适用其各自的隐私政策。",
       priv5Title: "联系与问题反馈",
       priv5Body: "若对本隐私政策或软件安全性有任何疑问，欢迎前往官方 GitHub Issues 反馈："
     },
@@ -441,7 +441,7 @@
       priv3Item2: "The standalone edition checks GitHub Releases only when you manually click Check for Updates, with no personal identifiers sent.",
       priv3Item3: "Any future Microsoft Store edition removes external update checks entirely and uses Store updates.",
       priv4Title: "About This Website",
-      priv4Body: "This site uses no tracking cookies or third-party analytics. Language and theme preferences are stored only in your browser's localStorage. Download links take you to GitHub Releases or selected mirror hosts, which have their own privacy policies.",
+      priv4Body: "This site uses no tracking cookies or third-party ad analytics—only privacy-first, cookieless Cloudflare Web Analytics for aggregate traffic counts. Language and theme preferences are stored only in your browser's localStorage. Download links take you to GitHub Releases or selected mirror hosts, which have their own privacy policies.",
       priv5Title: "Contact & Issues",
       priv5Body: "If you have privacy or security questions, please reach out via GitHub Issues:"
     },
@@ -588,7 +588,7 @@
       priv3Item2: "配布版は「更新を確認」を手動で押した時のみ GitHub Releases へ単発で問い合わせます（個人識別情報は送りません）。",
       priv3Item3: "将来の Microsoft Store 版では外部更新確認を完全に削除し、ストア経由でのみ更新されます。",
       priv4Title: "本ウェブサイトについて",
-      priv4Body: "追跡 Cookie や外部アクセス解析は使用していません。言語とテーマ設定のみブラウザの localStorage に保存されます。ダウンロード先は GitHub Releases または選択した外部ミラーとなり、各サービスのポリシーが適用されます。",
+      priv4Body: "追跡 Cookie や外部広告解析は使用せず、Cookie 不要・個人非特定の Cloudflare Web Analytics による集計アクセス統計のみを利用しています。言語とテーマ設定のみブラウザの localStorage に保存されます。ダウンロード先は GitHub Releases または選択した外部ミラーとなり、各サービスのポリシーが適用されます。",
       priv5Title: "お問い合わせ",
       priv5Body: "プライバシーや安全性に関するご質問は GitHub Issues よりお知らせください："
     }
