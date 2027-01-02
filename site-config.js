@@ -14,6 +14,8 @@ window.SUMMERVIEW_CONFIG = {
   releasesUrl: "https://github.com/edcyhned-web/SummerView/releases",
   latestReleaseUrl: "https://github.com/edcyhned-web/SummerView/releases/latest",
   issuesUrl: "https://github.com/edcyhned-web/SummerView/issues",
+  bugReportUrl: "https://github.com/edcyhned-web/SummerView/issues/new?template=bug_report.yml",
+  featureRequestUrl: "https://github.com/edcyhned-web/SummerView/issues/new?template=feature_request.yml",
   manualUrl: "https://github.com/edcyhned-web/SummerView/blob/main/USER_MANUAL.md",
   securityUrl: "https://github.com/edcyhned-web/SummerView/blob/main/SECURITY.md",
   changelogUrl: "https://github.com/edcyhned-web/SummerView/blob/main/CHANGELOG.md",

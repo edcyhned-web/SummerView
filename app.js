@@ -10,7 +10,61 @@
       navFeatures: "怎麼好用",
       navHowTo: "快速上手",
       navDownload: "下載",
+      navChangelog: "更新日誌",
+      navFeedback: "回報問題",
       navPrivacy: "隱私權",
+      clPageTitle: "更新日誌 — SummerView",
+      clTitle: "更新日誌",
+      clSub: "只記錄使用者實際有感的新功能與問題修復。完整紀錄亦可於 GitHub 查閱。",
+      clLatestTag: "最新版",
+      cl550_1: "切換更穩定、不再閃屏：統一螢幕色彩管理與 HDR 狀態，底部縮圖滾輪預覽改走獨立顯示通道，解決停下回閃與跨色域跳色。",
+      cl550_2: "護眼過渡與滾輪升清：單按左右鍵跳過模糊預覽直接高清漸變；拖曳縮圖滾輪停住 160ms 不需放手即自動升清。",
+      cl550_3: "「收藏」融合進虛擬相簿：收藏成為系統唯一內建、永遠置頂且不可刪除的虛擬資料夾，與星標收藏即時同步。",
+      cl550_4: "授權全文與商店合規：發佈包附齊完整授權條款全文，並備好 Microsoft Store 合規建置版本。",
+      cl550_5: "細節修復：修復首頁顯示縮圖滾輪、頁尾裁切，並新增選擇性清除歷史紀錄選單。",
+      cl541_1: "閒置零耗電與失焦修復：視窗切換或最小化時停止殘留動畫，確保閒置時 GPU 降回 0%。",
+      cl541_2: "雲端硬碟防誤下載：瀏覽 OneDrive / iCloud 線上佔位圖時不再誤觸發整批下載，並強化低權限沙盒安全與隱私說明。",
+      cl540_1: "焦距縮圖滾輪（Focus-Dial）預設開啟：底部浮現半透明縮圖條，停住滑鼠自動隱藏（按 G 切換），支援滑順慣性滾動、磁吸與邊界回彈。",
+      cl540_2: "設定視窗 4 語系補齊：F5 設定視窗完整支援繁中、簡中、English、日本語，並復用常駐低權限解碼沙盒。",
+      cl530_1: "照片牆即時多維搜尋：按 Ctrl+F 或 / 可依檔名、相機、鏡頭或拍攝日期篩選。",
+      cl530_2: "沉浸幻燈片與批次挑片：支援淡入淡出防休眠幻燈片、一鍵整理挑片至 _Selected_ 子資料夾（支援 Ctrl+Z 復原），以及獨立浮動參考視窗。",
+      cl530_3: "XMP 收藏同步與色彩修正：修正 Display P3 實況照片與 HDR 色調，收藏標記可安全同步至 .xmp 副檔。",
+      cl510_1: "RAW 瀏覽與伴隨副檔：內嵌預覽極速開圖（按 J 單張切換全解碼）、RAW+JPG 配對摺疊、刪除改名同步處理 .xmp/.acr/.dop 等副檔、按 E 叫出外部修圖軟體。",
+      cl510_2: "單行資訊列與雙欄設定：新增可選單行 EXIF 資訊列與雙欄 F5 設定視窗，支援螢幕 ICC 健康檢查。",
+      cl500_1: "實況／動態照片與高速瀏覽：支援 iPhone（.livp / 配對影片）、Pixel、Samsung、OPPO、Xiaomi 動態照片自動播放一次（預設靜音），並大幅提升大資料夾載入與切圖速度。",
+      clFeedbackCta: "發現問題或有建議？前往回報",
+      clFullGithub: "查看 GitHub 完整日誌",
+      fbPageTitle: "回報問題與建議 — SummerView",
+      fbTitle: "回報問題與建議",
+      fbSub: "為防止匿名灌水與無效回報，所有公開紀錄需透過 GitHub 登入並經開發者審核確認後，才會納入更新計畫。",
+      fbBugTag: "閃退 / 顯示異常",
+      fbBugTitle: "回報 Bug",
+      fbBugDesc: "使用結構化表單填寫版本、Windows 環境與重現步驟，幫助我更快定位與修復問題。",
+      fbBugBtn: "填寫 Bug 回報表單",
+      fbFeatTag: "格式 / 新點子",
+      fbFeatTitle: "功能建議",
+      fbFeatDesc: "想支援某種相機 RAW 格式，或覺得某個操作可以更順手，歡迎提出來討論。",
+      fbFeatBtn: "提交功能建議",
+      fbListTag: "公開進度",
+      fbListTitle: "查看已審核紀錄",
+      fbListDesc: "可以先搜尋是否已經有人回報過同樣的問題，避免重複提交。",
+      fbListBtn: "查看 Issues 列表",
+      fbRuleTitle: "審核與隱私提醒",
+      fbRule1: "所有回報均需通過開發者人工審核；無重現步驟、廣告或惡意灌水內容將直接關閉不予採納。",
+      fbRule2: "GitHub Issues 為公開頁面，請勿上傳私人照片、身分資訊或包含個人路徑／GPS 的截圖。",
+      fbRule3: "確認修復的項目會同步整理進更新日誌。",
+      fbHelperTitle: "沒有 GitHub 帳號？先在這裡整理回報內容",
+      fbHelperSub: "填寫後可一鍵複製標準格式，貼到小紅書評論區或寄給開發者（不會在本網頁自動送出任何資料）。",
+      fbFieldType: "類型",
+      fbOptBug: "Bug 問題回報",
+      fbOptFeat: "功能 / 格式建議",
+      fbFieldVer: "軟體版本",
+      fbFieldWin: "Windows 版本",
+      fbFieldFmt: "相關圖片格式（選填）",
+      fbFieldDesc: "發生了什麼 / 操作步驟（必填）",
+      fbCopyBtn: "檢查並複製回報範本",
+      fbNeedMore: "請至少簡單寫下 8 個字以上的操作步驟或問題說明，方便確認與重現。",
+      fbCopied: "已複製標準回報範本！可貼到評論區或私訊回報。",
       heroBadge: "免費 · 零廣告 · 打開就能用",
       heroTitle: "輕快、安靜，打開就能看圖",
       heroSub: "專為日常看照片與整理資料夾設計的 Windows 相片檢視器。手機實況照片、相機 RAW、漫畫壓縮包直接拖進來就能看，沒有多餘視窗與廣告。",
@@ -157,7 +211,61 @@
       navFeatures: "怎么好用",
       navHowTo: "快速上手",
       navDownload: "下载",
+      navChangelog: "更新日志",
+      navFeedback: "反馈问题",
       navPrivacy: "隐私政策",
+      clPageTitle: "更新日志 — SummerView",
+      clTitle: "更新日志",
+      clSub: "只记录用户实际有感的新功能与问题修复。完整记录也可在 GitHub 查阅。",
+      clLatestTag: "最新版",
+      cl550_1: "切换更稳定、不再闪屏：统一屏幕色彩管理与 HDR 状态，底部缩略图滚轮预览改走独立显示通道，解决停下回闪与跨色域跳色。",
+      cl550_2: "护眼过渡与滚轮升清：单按左右键跳过模糊预览直接高清渐变；拖拽缩略图滚轮停住 160ms 无需松手即自动升清。",
+      cl550_3: "“收藏”融合进虚拟相册：收藏成为系统唯一内建、永远置顶且不可删除的虚拟文件夹，与星标收藏实时同步。",
+      cl550_4: "授权全文与商店合规：发布包附齐完整授权条款全文，并备好 Microsoft Store 合规构建版本。",
+      cl550_5: "细节修复：修复首页显示缩略图滚轮、页脚裁切，并新增选择性清除历史记录菜单。",
+      cl541_1: "闲置零耗电与失焦修复：窗口切换或最小化时停止残留动画，确保闲置时 GPU 降回 0%。",
+      cl541_2: "云盘防误下载：浏览 OneDrive / iCloud 在线占位图时不再误触发整批下载，并强化低权限沙盒安全与隐私说明。",
+      cl540_1: "焦距缩略图滚轮（Focus-Dial）默认开启：底部浮现半透明缩略图条，停住鼠标自动隐藏（按 G 切换），支持顺滑惯性滚动、磁吸与边界回弹。",
+      cl540_2: "设置窗口 4 语系补齐：F5 设置窗口完整支持繁中、简中、English、日本語，并复用常驻低权限解码沙盒。",
+      cl530_1: "照片墙实时多维搜索：按 Ctrl+F 或 / 可按文件名、相机、镜头或拍摄日期筛选。",
+      cl530_2: "沉浸幻灯片与批量挑片：支持淡入淡出防休眠幻灯片、一键整理挑片至 _Selected_ 子文件夹（支持 Ctrl+Z 撤销），以及独立浮动参考窗口。",
+      cl530_3: "XMP 收藏同步与色彩修正：修正 Display P3 实况照片与 HDR 色调，收藏标记可安全同步至 .xmp 副文件。",
+      cl510_1: "RAW 浏览与伴随副文件：内嵌预览极速开图（按 J 单张切换全解码）、RAW+JPG 配对折叠、删除改名同步处理 .xmp/.acr/.dop 等副文件、按 E 唤起外部修图软件。",
+      cl510_2: "单行信息栏与双栏设置：新增可选单行 EXIF 信息栏与双栏 F5 设置窗口，支持屏幕 ICC 健康检查。",
+      cl500_1: "实况／动态照片与高速浏览：支持 iPhone（.livp / 配对视频）、Pixel、Samsung、OPPO、Xiaomi 动态照片自动播放一次（默认静音），并大幅提升大文件夹加载与切图速度。",
+      clFeedbackCta: "发现问题或有建议？前往反馈",
+      clFullGithub: "查看 GitHub 完整日志",
+      fbPageTitle: "反馈问题与建议 — SummerView",
+      fbTitle: "反馈问题与建议",
+      fbSub: "为防止匿名灌水与无效反馈，所有公开记录需通过 GitHub 登录并经开发者审核确认后，才会纳入更新计划。",
+      fbBugTag: "闪退 / 显示异常",
+      fbBugTitle: "报告 Bug",
+      fbBugDesc: "使用结构化表单填写版本、Windows 环境与复现步骤，帮助我更快定位与修复问题。",
+      fbBugBtn: "填写 Bug 报告表单",
+      fbFeatTag: "格式 / 新点子",
+      fbFeatTitle: "功能建议",
+      fbFeatDesc: "想支持某种相机 RAW 格式，或觉得某个操作可以更顺手，欢迎提出来讨论。",
+      fbFeatBtn: "提交功能建议",
+      fbListTag: "公开进度",
+      fbListTitle: "查看已审核记录",
+      fbListDesc: "可以先搜索是否已经有人报告过同样的问题，避免重复提交。",
+      fbListBtn: "查看 Issues 列表",
+      fbRuleTitle: "审核与隐私提醒",
+      fbRule1: "所有反馈均需通过开发者人工审核；无复现步骤、广告或恶意灌水内容将直接关闭不予采纳。",
+      fbRule2: "GitHub Issues 为公开页面，请勿上传私人照片、身份信息或包含个人路径／GPS 的截图。",
+      fbRule3: "确认修复的项目会同步整理进更新日志。",
+      fbHelperTitle: "没有 GitHub 账号？先在这里整理反馈内容",
+      fbHelperSub: "填写后可一键复制标准格式，贴到小红书评论区或发给开发者（不会在本网页自动提交任何数据）。",
+      fbFieldType: "类型",
+      fbOptBug: "Bug 问题报告",
+      fbOptFeat: "功能 / 格式建议",
+      fbFieldVer: "软件版本",
+      fbFieldWin: "Windows 版本",
+      fbFieldFmt: "相关图片格式（选填）",
+      fbFieldDesc: "发生了什么 / 操作步骤（必填）",
+      fbCopyBtn: "检查并复制反馈模板",
+      fbNeedMore: "请至少简单写下 8 个字以上的操作步骤或问题描述，方便确认与复现。",
+      fbCopied: "已复制标准反馈模板！可贴到评论区或私信反馈。",
       heroBadge: "免费 · 零广告 · 打开就能用",
       heroTitle: "轻快、安静，打开就能看图",
       heroSub: "专为日常看照片与整理文件夹设计的 Windows 看图软件。手机实况照片、相机 RAW、漫画压缩包直接拖进来就能看，没有多余弹窗与广告。",
@@ -304,7 +412,61 @@
       navFeatures: "Features",
       navHowTo: "Quick Start",
       navDownload: "Download",
+      navChangelog: "Changelog",
+      navFeedback: "Feedback",
       navPrivacy: "Privacy",
+      clPageTitle: "Changelog — SummerView",
+      clTitle: "Changelog",
+      clSub: "User-facing updates and fixes. Full history is also available on GitHub.",
+      clLatestTag: "Latest",
+      cl550_1: "Flicker-free color switching: unified display color management and HDR state with a dedicated Focus-Dial preview path to eliminate post-stop flashes and gamut jumps.",
+      cl550_2: "Softer transitions & drag-dwell HD: single arrow-key steps crossfade cleanly to full detail; pausing 160ms while dragging the Focus-Dial upgrades to HD without releasing.",
+      cl550_3: "Favorites merged into Virtual Albums: Favorites is now the built-in, always-pinned, undeletable virtual folder synced with star picks.",
+      cl550_4: "Full license texts & Store compliance: bundled complete third-party license notices and prepared the Microsoft Store compliant build.",
+      cl550_5: "Polish & fixes: fixed Focus-Dial appearing on the home screen, footer clipping, and added selective history clearing.",
+      cl541_1: "Zero idle GPU usage: halts residual animations when unfocused or minimized so GPU usage returns to 0% at idle.",
+      cl541_2: "Cloud placeholder safety: avoids triggering unintended batch downloads on OneDrive / iCloud online-only files, and hardened Low-IL sandbox & privacy notes.",
+      cl540_1: "Focus-Dial enabled by default: translucent bottom thumbnail dial with auto-hide (toggle with G), smooth inertia, magnetic snap, and rubber-band bounce.",
+      cl540_2: "4-language Settings & persistent sandbox: completed zh-Hant, zh-Hans, English, and Japanese localization in F5 Settings and reused the Low-IL decode sandbox.",
+      cl530_1: "Instant multi-field Grid search: press Ctrl+F or / to filter by filename, camera, lens, or date.",
+      cl530_2: "Slideshow & batch culling: fade slideshow with keep-awake, one-click cull to _Selected_ subfolder (Ctrl+Z undo), and floating reference window.",
+      cl530_3: "XMP favorites sync & color fixes: fixed Display P3 Live Photos and HDR tone mapping; favorite marks sync safely to .xmp sidecars.",
+      cl510_1: "RAW workflow & sidecars: instant embedded preview (press J for full decode), RAW+JPG pairing, synced delete/rename for .xmp/.acr/.dop, and external editor launch (E).",
+      cl510_2: "Single-line info bar & dual-pane Settings: optional EXIF strip, dual-column F5 Settings, and display ICC health check.",
+      cl500_1: "Live/Motion Photos & faster browsing: auto-plays iPhone (.livp / paired video), Pixel, Samsung, OPPO, and Xiaomi motion photos once muted by default, with faster large-folder loading.",
+      clFeedbackCta: "Found a bug or have an idea?",
+      clFullGithub: "Full changelog on GitHub",
+      fbPageTitle: "Feedback & Bug Reports — SummerView",
+      fbTitle: "Feedback & Bug Reports",
+      fbSub: "To prevent anonymous spam, public reports require GitHub sign-in and manual review before entering the roadmap.",
+      fbBugTag: "Crash / Display Issue",
+      fbBugTitle: "Report a Bug",
+      fbBugDesc: "Share your version, Windows build, and repro steps via a structured form.",
+      fbBugBtn: "Open Bug Report Form",
+      fbFeatTag: "Format / Idea",
+      fbFeatTitle: "Feature Request",
+      fbFeatDesc: "Suggest a camera RAW format or workflow improvement.",
+      fbFeatBtn: "Request a Feature",
+      fbListTag: "Public Status",
+      fbListTitle: "Reviewed Issues",
+      fbListDesc: "Check if your issue has already been reported before posting.",
+      fbListBtn: "Browse Issues",
+      fbRuleTitle: "Moderation & Privacy",
+      fbRule1: "Every report is manually reviewed; spam, ads, or empty reports are closed.",
+      fbRule2: "GitHub Issues are public — never attach private photos, personal paths, or GPS screenshots.",
+      fbRule3: "Verified fixes are summarized in the Changelog.",
+      fbHelperTitle: "No GitHub account? Draft a clean report here",
+      fbHelperSub: "Format your report locally and copy it to share elsewhere (nothing is sent from this page).",
+      fbFieldType: "Type",
+      fbOptBug: "Bug Report",
+      fbOptFeat: "Feature / Format Request",
+      fbFieldVer: "App Version",
+      fbFieldWin: "Windows Version",
+      fbFieldFmt: "Image Format (optional)",
+      fbFieldDesc: "What happened / steps to reproduce (required)",
+      fbCopyBtn: "Validate & Copy Template",
+      fbNeedMore: "Please describe the issue or steps in at least 8 characters.",
+      fbCopied: "Copied formatted report template!",
       heroBadge: "Free · Zero Ads · Ready to Use",
       heroTitle: "Fast, quiet photo viewing on Windows",
       heroSub: "A clean desktop viewer made for everyday browsing and organizing. Drag in photos, Live/Motion Photos, camera RAWs, or comic archives—no popups, no clutter.",
@@ -451,7 +613,61 @@
       navFeatures: "使いやすさ",
       navHowTo: "はじめ方",
       navDownload: "ダウンロード",
+      navChangelog: "更新履歴",
+      navFeedback: "報告・要望",
       navPrivacy: "プライバシー",
+      clPageTitle: "更新履歴 — SummerView",
+      clTitle: "更新履歴",
+      clSub: "主な新機能と不具合修正をまとめています。完全版は GitHub で確認できます。",
+      clLatestTag: "最新",
+      cl550_1: "フリッカー解消と安定した色管理：カラーマネジメントと HDR 状態を統一し、下部ダイヤルのプレビュー経路を分離して色域ジャンプや停止後の点滅を解消。",
+      cl550_2: "目に優しい切替とドラッグ高画質化：左右キー単押しは鮮明なままクロスフェードし、ダイヤル操作中に 160ms 止めると離さずに高画質化。",
+      cl550_3: "「お気に入り」を仮想アルバムに統合：常に先頭固定・削除不可の組み込み仮想フォルダとなり、星マークと即時同期。",
+      cl550_4: "ライセンス全文とストア準拠：サードパーティのライセンス全文を同梱し、Microsoft Store 準拠ビルドを整備。",
+      cl550_5: "細部の修正：ホーム画面でのダイヤル誤表示やフッター見切れを修正し、選択式の履歴消去メニューを追加。",
+      cl541_1: "アイドル時ゼロ負荷：非アクティブ・最小化時に残余アニメーションを停止し、GPU 使用率を 0% に維持。",
+      cl541_2: "クラウド誤ダウンロード防止：OneDrive / iCloud のオンライン専用ファイルの誤取得を防止し、低権限サンドボックスとプライバシー説明を強化。",
+      cl540_1: "Focus-Dial を既定で有効化：半透明サムネイルダイヤル（G キー切替）、滑らかな慣性・吸着・バウンドに対応。",
+      cl540_2: "設定画面 4 言語対応：F5 設定を繁中・簡中・English・日本語に完全対応し、常駐サンドボックスを再利用。",
+      cl530_1: "写真ウォール高速検索：Ctrl+F または / でファイル名・カメラ・レンズ・撮影日から絞り込み。",
+      cl530_2: "スライドショーと一括セレクト：スリープ防止フェード再生、_Selected_ フォルダ整理（Ctrl+Z 対応）、フローティング参照ウィンドウ。",
+      cl530_3: "XMP 同期と色調修正：Display P3 ライブ写真や HDR トーンを修正し、お気に入りを .xmp に安全同期。",
+      cl510_1: "RAW 対応とサイドカー連動：内蔵プレビュー高速表示（J でフルデコード）、RAW+JPG ペア折りたたみ、.xmp/.acr/.dop 連動操作、外部編集起動（E）。",
+      cl510_2: "1 行情報バーと 2 カラム設定：EXIF 情報バー、F5 設定画面、モニター ICC 健全性チェックを追加。",
+      cl500_1: "ライブ／モーション写真と高速表示：iPhone（.livp／ペア動画）、Pixel、Samsung、OPPO、Xiaomi のモーション写真をミュートで 1 回自動再生。",
+      clFeedbackCta: "不具合報告や要望を送る",
+      clFullGithub: "GitHub で完全な履歴を見る",
+      fbPageTitle: "不具合報告・要望 — SummerView",
+      fbTitle: "不具合報告・要望",
+      fbSub: "スパム防止のため、公開報告は GitHub ログインと開発者確認を経て更新計画に反映されます。",
+      fbBugTag: "クラッシュ / 表示異常",
+      fbBugTitle: "不具合を報告",
+      fbBugDesc: "バージョン・Windows 環境・再現手順をフォームで送れます。",
+      fbBugBtn: "不具合報告フォーム",
+      fbFeatTag: "形式 / アイデア",
+      fbFeatTitle: "機能リクエスト",
+      fbFeatDesc: "対応してほしい RAW 形式や操作改善をお知らせください。",
+      fbFeatBtn: "要望を送る",
+      fbListTag: "公開進捗",
+      fbListTitle: "確認済み一覧",
+      fbListDesc: "重複投稿を避けるため、先に既存の報告をご確認ください。",
+      fbListBtn: "Issues 一覧を見る",
+      fbRuleTitle: "審査とプライバシー",
+      fbRule1: "すべての報告は手動で確認します。内容不明・スパム等はクローズされます。",
+      fbRule2: "GitHub Issues は公開ページです。個人写真や GPS 付きスクリーンショットは添付しないでください。",
+      fbRule3: "修正済み項目は更新履歴に反映されます。",
+      fbHelperTitle: "GitHub アカウントがない場合",
+      fbHelperSub: "ここで定型文を整えてコピーできます（このページから自動送信はされません）。",
+      fbFieldType: "種別",
+      fbOptBug: "不具合報告",
+      fbOptFeat: "機能・形式要望",
+      fbFieldVer: "アプリバージョン",
+      fbFieldWin: "Windows バージョン",
+      fbFieldFmt: "画像形式（任意）",
+      fbFieldDesc: "状況・再現手順（必須）",
+      fbCopyBtn: "確認してテンプレートをコピー",
+      fbNeedMore: "8文字以上で状況や手順を入力してください。",
+      fbCopied: "定型テンプレートをコピーしました。",
       heroBadge: "無料 · 広告ゼロ · すぐ使える",
       heroTitle: "軽快で静か、開けばすぐ見られる",
       heroSub: "普段の写真閲覧とフォルダ整理のために作った Windows 画像ビューアー。スマホのライブ写真、カメラ RAW、コミック圧縮ファイルもドラッグするだけで開けます。",
@@ -852,8 +1068,12 @@
     const sel = document.getElementById("langSelect");
     if (sel) sel.value = currentLang;
 
-    const isPrivacy = document.querySelector(".doc-page") !== null;
-    document.title = isPrivacy ? t("privPageTitle") : t("pageTitle");
+    const pageEl = document.querySelector(".doc-page");
+    const pageKind = pageEl ? pageEl.getAttribute("data-page") : "";
+    if (pageKind === "changelog") document.title = t("clPageTitle");
+    else if (pageKind === "feedback") document.title = t("fbPageTitle");
+    else if (pageEl) document.title = t("privPageTitle");
+    else document.title = t("pageTitle");
 
     const themeBtn = document.getElementById("themeToggle");
     if (themeBtn) {
@@ -866,7 +1086,9 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      if (key) el.textContent = t(key);
+      if (!key) return;
+      const val = t(key);
+      if (val !== key) el.textContent = val;
     });
 
     renderAlbumMockCards();
@@ -1661,6 +1883,10 @@
       linkChangelog: cfg.changelogUrl,
       linkSecurity: cfg.securityUrl,
       linkIssues: cfg.issuesUrl,
+      linkFullChangelog: cfg.changelogUrl,
+      fbBugBtn: cfg.bugReportUrl,
+      fbFeatBtn: cfg.featureRequestUrl,
+      fbListBtn: cfg.issuesUrl,
       footerIssues: cfg.issuesUrl,
       footerManual: cfg.manualUrl,
       privIssuesLink: cfg.issuesUrl
@@ -1690,9 +1916,60 @@
     if (y) y.textContent = String(new Date().getFullYear());
   }
 
+  function initFeedbackHelper() {
+    const btn = document.getElementById("fbCopyBtn");
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const type = document.getElementById("fbType")?.value || "Bug";
+      const ver = (document.getElementById("fbVer")?.value || "").trim() || "5.5.0";
+      const win = (document.getElementById("fbWin")?.value || "").trim() || "Windows";
+      const fmt = (document.getElementById("fbFmt")?.value || "").trim();
+      const desc = (document.getElementById("fbDesc")?.value || "").trim();
+      const msg = document.getElementById("fbFormMsg");
+
+      if (desc.length < 8) {
+        if (msg) { msg.textContent = t("fbNeedMore"); msg.className = "fb-msg err"; }
+        return;
+      }
+
+      const lines = [
+        `[${type}] SummerView v${ver} (${win})`,
+        fmt ? `Format: ${fmt}` : "",
+        `Details: ${desc}`
+      ].filter(Boolean);
+      const out = lines.join("\n");
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(out);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = out;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          ta.remove();
+        } catch (_) {}
+      }
+      if (copied) {
+        if (msg) { msg.textContent = t("fbCopied"); msg.className = "fb-msg ok"; }
+        showToast(t("fbCopied"));
+      } else {
+        window.prompt("Copy:", out);
+      }
+    });
+  }
+
   function init() {
     initTheme();
     bindConfigLinks();
+    initFeedbackHelper();
     initFocusDial();
     initInteractiveViewer();
     initGridControls();

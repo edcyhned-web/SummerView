@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新日誌 — SummerView</title>
+  <meta name="description" content="SummerView 各版本更新內容與修復紀錄。">
+  <link rel="icon" type="image/x-icon" href="assets/app.ico">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SummerView">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.2" stroke="var(--accent)" stroke-width="2.1"></circle>
+          <circle cx="12" cy="12" r="3.1" fill="var(--accent)"></circle>
+        </svg>
+        <span>SummerView</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="index.html#features" data-i18n="navFeatures">怎麼好用</a>
+        <a href="index.html#download" data-i18n="navDownload">下載</a>
+        <a href="changelog.html" class="nav-active" data-i18n="navChangelog">更新日誌</a>
+        <a href="feedback.html" data-i18n="navFeedback">回報問題</a>
+        <a href="privacy.html" data-i18n="navPrivacy">隱私權</a>
+      </nav>
+
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換主題">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page" data-page="changelog">
+    <a class="back-link" href="index.html" data-i18n="privBack">← 返回 SummerView 首頁</a>
+    <h1 data-i18n="clTitle">更新日誌</h1>
+    <p class="doc-updated" data-i18n="clSub">只記錄使用者實際有感的新功能與問題修復。完整紀錄亦可於 GitHub 查閱。</p>
+
+    <article class="doc-card cl-item latest">
+      <div class="cl-head">
+        <span class="cl-ver">v5.5.0</span>
+        <span class="cl-tag" data-i18n="clLatestTag">最新版</span>
+        <span class="cl-date">2027-01-02</span>
+      </div>
+      <ul>
+        <li data-i18n="cl550_1"><strong>切換更穩定、不再閃屏</strong>：統一螢幕色彩管理與 HDR 狀態，底部縮圖滾輪預覽改走獨立顯示通道，解決停下回閃與跨色域跳色。</li>
+        <li data-i18n="cl550_2"><strong>護眼過渡與滾輪升清</strong>：單按左右鍵跳過模糊預覽直接高清漸變；拖曳縮圖滾輪停住 160ms 不需放手即自動升清。</li>
+        <li data-i18n="cl550_3"><strong>「收藏」融合進虛擬相簿</strong>：收藏成為系統唯一內建、永遠置頂且不可刪除的虛擬資料夾，與星標收藏即時同步。</li>
+        <li data-i18n="cl550_4"><strong>授權全文與商店合規</strong>：發佈包附齊完整授權條款全文，並備好 Microsoft Store 合規建置版本。</li>
+        <li data-i18n="cl550_5"><strong>細節修復</strong>：修復首頁顯示縮圖滾輪、頁尾裁切，並新增選擇性清除歷史紀錄選單。</li>
+      </ul>
+    </article>
+
+    <article class="doc-card cl-item">
+      <div class="cl-head">
+        <span class="cl-ver">v5.4.1</span>
+        <span class="cl-date">2027-01-01</span>
+      </div>
+      <ul>
+        <li data-i18n="cl541_1"><strong>閒置零耗電與失焦修復</strong>：視窗切換或最小化時停止殘留動畫，確保閒置時 GPU 降回 0%。</li>
+        <li data-i18n="cl541_2"><strong>雲端硬碟防誤下載</strong>：瀏覽 OneDrive / iCloud 線上佔位圖時不再誤觸發整批下載，並強化低權限沙盒安全與隱私說明。</li>
+      </ul>
+    </article>
+
+    <article class="doc-card cl-item">
+      <div class="cl-head">
+        <span class="cl-ver">v5.4.0</span>
+        <span class="cl-date">2026-12-31</span>
+      </div>
+      <ul>
+        <li data-i18n="cl540_1"><strong>焦距縮圖滾輪（Focus-Dial）預設開啟</strong>：底部浮現半透明縮圖條，停住滑鼠自動隱藏（按 G 切換），支援滑順慣性滾動、磁吸與邊界回彈。</li>
+        <li data-i18n="cl540_2"><strong>設定視窗 4 語系補齊</strong>：F5 設定視窗完整支援繁中、簡中、English、日本語，並復用常駐低權限解碼沙盒。</li>
+      </ul>
+    </article>
+
+    <article class="doc-card cl-item">
+      <div class="cl-head">
+        <span class="cl-ver">v5.3.0</span>
+        <span class="cl-date">2026-12-31</span>
+      </div>
+      <ul>
+        <li data-i18n="cl530_1"><strong>照片牆即時多維搜尋</strong>：按 Ctrl+F 或 / 可依檔名、相機、鏡頭或拍攝日期篩選。</li>
+        <li data-i18n="cl530_2"><strong>沉浸幻燈片與批次挑片</strong>：支援淡入淡出防休眠幻燈片、一鍵整理挑片至 _Selected_ 子資料夾（支援 Ctrl+Z 復原），以及獨立浮動參考視窗。</li>
+        <li data-i18n="cl530_3"><strong>XMP 收藏同步與色彩修正</strong>：修正 Display P3 實況照片與 HDR 色調，收藏標記可安全同步至 .xmp 副檔。</li>
+      </ul>
+    </article>
+
+    <article class="doc-card cl-item">
+      <div class="cl-head">
+        <span class="cl-ver">v5.1.0 – v5.2.0</span>
+        <span class="cl-date">2026-12-31</span>
+      </div>
+      <ul>
+        <li data-i18n="cl510_1"><strong>RAW 瀏覽與伴隨副檔</strong>：內嵌預覽極速開圖（按 J 單張切換全解碼）、RAW+JPG 配對摺疊、刪除改名同步處理 .xmp/.acr/.dop 等副檔、按 E 叫出外部修圖軟體。</li>
+        <li data-i18n="cl510_2"><strong>單行資訊列與雙欄設定</strong>：新增可選單行 EXIF 資訊列與雙欄 F5 設定視窗，支援螢幕 ICC 健康檢查。</li>
+      </ul>
+    </article>
+
+    <article class="doc-card cl-item">
+      <div class="cl-head">
+        <span class="cl-ver">v5.0.0 – v5.0.1</span>
+        <span class="cl-date">2026-12-30</span>
+      </div>
+      <ul>
+        <li data-i18n="cl500_1"><strong>實況／動態照片與高速瀏覽</strong>：支援 iPhone（.livp / 配對影片）、Pixel、Samsung、OPPO、Xiaomi 動態照片自動播放一次（預設靜音），並大幅提升大資料夾載入與切圖速度。</li>
+      </ul>
+    </article>
+
+    <div class="cl-actions">
+      <a class="btn btn-primary" href="feedback.html" data-i18n="clFeedbackCta">發現問題或有建議？前往回報</a>
+      <a id="linkFullChangelog" class="btn btn-secondary" href="https://github.com/edcyhned-web/SummerView/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="clFullGithub">查看 GitHub 完整日誌</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="yearNow">2027</span> SummerView</div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="privBackHome">首頁</a>
+        <a href="changelog.html" data-i18n="navChangelog">更新日誌</a>
+        <a href="feedback.html" data-i18n="navFeedback">回報問題</a>
+        <a href="privacy.html" data-i18n="navPrivacy">隱私權</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
