@@ -25,17 +25,17 @@ window.SUMMERVIEW_CONFIG = {
 
   // 保底版本資訊（與目前 GitHub 線上實際最新 Release 保持一致，避免 404）
   fallback: {
-    version: "5.0.1",
-    date: "2026-12-30",
+    version: "5.5.0",
+    date: "2027-01-02",
     installer: {
-      name: "SummerView_Setup_5.0.1.exe",
-      sizeMB: "6.2",
-      url: "https://github.com/edcyhned-web/SummerView/releases/download/v5.0.1/SummerView_Setup_5.0.1.exe"
+      name: "SummerView_Setup_5.5.0.exe",
+      sizeMB: "6.6",
+      url: "https://github.com/edcyhned-web/SummerView/releases/download/v5.5.0/SummerView_Setup_5.5.0.exe"
     },
     portable: {
-      name: "SummerView-5.0.1-win-x64-portable.zip",
-      sizeMB: "5.9",
-      url: "https://github.com/edcyhned-web/SummerView/releases/download/v5.0.1/SummerView-5.0.1-win-x64-portable.zip"
+      name: "SummerView-5.5.0-win-x64-portable.zip",
+      sizeMB: "6.4",
+      url: "https://github.com/edcyhned-web/SummerView/releases/download/v5.5.0/SummerView-5.5.0-win-x64-portable.zip"
     }
   },
 
@@ -53,5 +53,12 @@ window.SUMMERVIEW_CONFIG = {
   //   code: "",
   //   note: ""
   // }
-  mirrors: []
+  mirrors: [
+    {
+      name: "123云盘",
+      url: "https://1843597812.share.123pan.cn/123pan/OTC7Td-3mhnA",
+      code: "",
+      note: "国内备用"
+    }
+  ]
 };
